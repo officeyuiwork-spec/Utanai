@@ -2,675 +2,213 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌙 夜ママうらない</title>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Hina+Mincho&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌙 夜ママの昼時タロット｜まみ子</title>
+<meta name="description" content="毎日がんばる夜ママへ。大アルカナ1枚で、今日の気持ちをちょっと整理するタロット。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --cream: #FFF8F2;
-  --blush: #FDDBD0;
-  --rose: #F2A58E;
-  --mauve: #C9889E;
-  --lavender: #D8C8F0;
-  --mint: #C0EAD8;
-  --sky: #C0DCEE;
-  --moon: #F5EFD0;
-  --text: #4a3540;
-  --text-soft: #9a7a85;
-  --white: #FFFFFF;
+:root{
+  --bg:#FFF8F2; --ink:#4A3B44; --sub:#8A7A84; --lav:#9B87C9; --lav-d:#6F5BA7;
+  --lav-l:#EEE8F8; --pink:#F3B7C6; --pink-l:#FCEEF2; --gold:#E3B85C; --card:#FFFFFF;
+  --shadow:0 6px 20px rgba(111,91,167,.12);
 }
-
-* { margin:0; padding:0; box-sizing:border-box; }
-
-body {
-  font-family: 'Klee One', cursive;
-  background: var(--cream);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* bg */
-.bg-wrap {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-}
-.bubble {
-  position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.4;
-  animation: drift 10s ease-in-out infinite;
-}
-.b1 { width:350px;height:350px;background:var(--blush);top:-80px;left:-80px;animation-delay:0s; }
-.b2 { width:280px;height:280px;background:var(--lavender);top:40%;right:-60px;animation-delay:3s; }
-.b3 { width:220px;height:220px;background:var(--mint);bottom:15%;left:10%;animation-delay:5s; }
-.b4 { width:200px;height:200px;background:var(--moon);bottom:-50px;right:25%;animation-delay:1.5s; }
-
-@keyframes drift {
-  0%,100% { transform: translate(0,0) scale(1); }
-  50% { transform: translate(15px,-20px) scale(1.06); }
-}
-
-/* layout */
-.wrap { position:relative; z-index:10; max-width:480px; margin:0 auto; padding:0 18px 80px; }
-
-/* header */
-header { text-align:center; padding: 48px 0 24px; }
-.moon-deco { font-size:2.2rem; display:block; animation: moonSway 4s ease-in-out infinite; }
-@keyframes moonSway { 0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} }
-
-.site-title {
-  font-family: 'Hina Mincho', serif;
-  font-size: clamp(1.8rem, 5.5vw, 2.6rem);
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-  background: linear-gradient(135deg, var(--mauve), #e8a0b0, #a07cc0);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin: 8px 0 6px;
-}
-.site-sub {
-  font-size: 0.8rem;
-  color: var(--text-soft);
-  letter-spacing: 0.15em;
-  line-height: 1.8;
-}
-
-/* tabs */
-.tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 28px 0;
-}
-.tab-btn {
-  padding: 12px 8px;
-  border: none; border-radius: 18px;
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 0.82rem; font-weight: 700;
-  cursor: pointer; transition: all 0.3s;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-  line-height: 1.4;
-}
-.tab-btn.育児 { background: var(--blush); color: #8b4555; }
-.tab-btn.疲れ { background: var(--lavender); color: #5a4a8a; }
-.tab-btn.おみくじ { background: var(--moon); color: #7a6a20; }
-.tab-btn.夜ママ { background: linear-gradient(135deg, #3a2a4a, #5a3a6a); color: #e8d0f0; }
-.tab-btn:hover, .tab-btn.active {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
-}
-.tab-btn.夜ママ.active { box-shadow: 0 8px 24px rgba(80,40,100,0.35); }
-
-/* sections */
-.section { display:none; }
-.section.active { display:block; animation: fadeUp 0.4s ease; }
-@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-
-/* card base */
-.card {
-  background: white;
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.07);
-  margin-bottom: 16px;
-}
-
-.section-title {
-  font-family: 'Hina Mincho', serif;
-  font-size: 1.25rem;
-  text-align: center;
-  margin-bottom: 22px;
-  color: var(--text);
-}
-
-/* 育児運 */
-.ikuji-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  margin-bottom: 20px;
-}
-.ikuji-item {
-  background: var(--cream);
-  border-radius: 16px;
-  padding: 16px 12px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s;
-  border: 2px solid transparent;
-}
-.ikuji-item:hover { border-color: var(--blush); transform: translateY(-3px); }
-.ikuji-item .i-emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
-.ikuji-item .i-name { font-size: 0.82rem; font-weight: 700; }
-.ikuji-item .i-sub { font-size: 0.7rem; color: var(--text-soft); margin-top: 2px; }
-
-.ikuji-result { display:none; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-.ikuji-result.show { display:block; }
-@keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
-
-.result-big-emoji { font-size: 3.5rem; text-align:center; display:block; margin-bottom: 8px; }
-.result-heading {
-  font-family: 'Hina Mincho', serif;
-  font-size: 1.2rem; text-align:center; margin-bottom: 16px;
-}
-.fortune-stars { text-align:center; font-size:1.4rem; margin-bottom:16px; letter-spacing:4px; }
-
-.msg-box {
-  background: linear-gradient(135deg, #fff5f8, #f8f0ff);
-  border-radius: 16px; padding: 16px 18px;
-  font-size: 0.88rem; line-height: 1.9; color: var(--text);
-}
-.advice-tag {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 6px 16px;
-  border-radius: 50px;
-  font-size: 0.78rem; font-weight: 700;
-}
-.tag-pink { background: var(--blush); color: #8b4555; }
-.tag-lav { background: var(--lavender); color: #5a4a8a; }
-.tag-mint { background: var(--mint); color: #2a6a50; }
-
-.reset-btn {
-  display: block; margin: 18px auto 0;
-  padding: 10px 24px;
-  border: 2px solid #e8d8e0;
-  border-radius: 50px;
-  background: white;
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 0.82rem; color: var(--text-soft);
-  cursor: pointer; transition: all 0.3s;
-}
-.reset-btn:hover { border-color: var(--rose); color: var(--rose); }
-
-/* 疲れチェック */
-.tsukare-q { font-size: 0.9rem; font-weight:700; margin-bottom:12px; color: var(--text); }
-.tsukare-options { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-.tsukare-opt {
-  padding: 8px 16px;
-  background: var(--cream);
-  border: 2px solid #e8d8e8;
-  border-radius: 50px;
-  font-size: 0.8rem; cursor: pointer;
-  transition: all 0.2s; font-family: 'Zen Maru Gothic', sans-serif;
-}
-.tsukare-opt.selected { background: var(--lavender); border-color: var(--mauve); color: #4a3a7a; font-weight:700; }
-
-.btn-uranai {
-  width:100%; padding:14px;
-  border:none; border-radius:18px;
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size:0.95rem; font-weight:700;
-  cursor:pointer; transition: all 0.3s;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-  letter-spacing: 0.08em;
-}
-.btn-lav { background: linear-gradient(135deg, var(--lavender), #b8a0e0); color: #4a3a7a; }
-.btn-rose { background: linear-gradient(135deg, var(--blush), var(--rose)); color: white; }
-.btn-moon { background: linear-gradient(135deg, var(--moon), #e8d890); color: #5a4a10; }
-.btn-night { background: linear-gradient(135deg, #3a2a4a, #6a3a8a); color: #e8d0f0; }
-.btn-uranai:hover { transform:translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.16); }
-
-.tsukare-result { display:none; margin-top:20px; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-.tsukare-result.show { display:block; }
-
-.tsukare-level {
-  text-align:center; margin-bottom:16px;
-}
-.level-label { font-size:0.8rem; color:var(--text-soft); margin-bottom:6px; }
-.level-bar-wrap { height:14px; background:#f0e8f0; border-radius:10px; overflow:hidden; margin-bottom:4px; }
-.level-bar { height:100%; border-radius:10px; animation: fillBar 1.2s ease-out forwards; }
-@keyframes fillBar { from{width:0} }
-.level-num { font-family:'Shippori Mincho',serif; font-size:2rem; color: var(--mauve); }
-
-/* おみくじ */
-.omikuji-box {
-  text-align:center; padding: 10px 0;
-}
-.omikuji-scroll {
-  width: 110px; height: 160px;
-  background: linear-gradient(180deg, #f5e8d0, #e8d0b0);
-  border-radius: 55px 55px 8px 8px;
-  margin: 0 auto 20px;
-  display:flex; align-items:center; justify-content:center;
-  font-size: 2.5rem;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.12), inset 0 2px 8px rgba(255,255,255,0.6);
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative; overflow: hidden;
-}
-.omikuji-scroll::before {
-  content: '';
-  position:absolute; top:8px; left:50%; transform:translateX(-50%);
-  width:2px; height:80%; background:rgba(180,140,80,0.3); border-radius:1px;
-}
-.omikuji-scroll:hover { transform: rotate(-5deg) scale(1.05); box-shadow: 0 12px 30px rgba(0,0,0,0.18); }
-.omikuji-hint { font-size:0.8rem; color:var(--text-soft); margin-bottom:16px; }
-
-.omikuji-result { display:none; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-.omikuji-result.show { display:block; text-align:center; }
-.kuji-rank {
-  font-family:'Shippori Mincho',serif;
-  font-size:2.2rem;
-  color: var(--mauve);
-  margin: 10px 0 6px;
-}
-.kuji-word {
-  font-size:1rem; font-weight:700; color:var(--text);
-  margin-bottom: 16px;
-}
-
-/* 夜ママ */
-.yoru-header {
-  background: linear-gradient(135deg, #3a2a4a, #5a3a7a);
-  border-radius: 24px; padding: 28px 24px;
-  text-align:center; margin-bottom:16px;
-  color: #e8d0f0;
-}
-.yoru-moon { font-size:3rem; display:block; animation: moonGlow 3s ease-in-out infinite; }
-@keyframes moonGlow { 0%,100%{filter:drop-shadow(0 0 8px #c0a0e0)} 50%{filter:drop-shadow(0 0 20px #e0c0ff)} }
-.yoru-title { font-family:'Hina Mincho',serif; font-size:1.3rem; margin:8px 0 4px; }
-.yoru-sub { font-size:0.78rem; opacity:0.7; }
-
-.yoru-time-label { font-size:0.85rem; color:var(--text-soft); margin-bottom:10px; }
-.time-options { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
-.time-opt {
-  padding: 8px 14px;
-  background: #f0e8f8; border: 2px solid #d8c8e8;
-  border-radius: 50px; font-size:0.8rem;
-  cursor:pointer; transition:all 0.2s;
-  font-family:'Zen Maru Gothic',sans-serif;
-}
-.time-opt.selected { background:#5a3a7a; border-color:#5a3a7a; color:white; font-weight:700; }
-
-.yoru-result { display:none; margin-top:20px; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-.yoru-result.show { display:block; }
-.yoru-card {
-  background: linear-gradient(135deg, #2a1a3a, #4a2a6a);
-  border-radius:20px; padding:24px 20px; color:#e8d0f0;
-  text-align:center;
-}
-.yoru-stars { font-size:1.2rem; letter-spacing:6px; margin-bottom:12px; animation: twinkle 2s ease-in-out infinite; }
-@keyframes twinkle { 0%,100%{opacity:1} 50%{opacity:0.5} }
-.yoru-msg { font-size:0.9rem; line-height:1.9; }
-.yoru-lucky {
-  display:inline-block; margin-top:14px;
-  padding:6px 18px; background:rgba(255,255,255,0.1);
-  border-radius:50px; font-size:0.78rem; font-weight:700;
-}
-
-/* sparkles */
-.sparkles { text-align:center; font-size:1.3rem; letter-spacing:6px; margin-bottom:10px; animation: sparkle 2s ease-in-out infinite; }
-@keyframes sparkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.15)} }
-
-/* footer */
-footer { text-align:center; padding:24px 0; font-size:0.72rem; color:var(--text-soft); position:relative;z-index:10; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:24px 18px 48px}
+header{text-align:center;padding:18px 0 8px}
+.moon{font-size:40px}
+h1{font-size:28px;margin:4px 0 2px;letter-spacing:.04em}
+h1 small{display:block;font-size:14px;color:var(--lav-d);font-weight:500;letter-spacing:.1em}
+.lead{color:var(--sub);font-size:14px;margin:8px 0 0}
+.today{display:inline-block;margin-top:14px;background:var(--lav-l);color:var(--lav-d);border-radius:999px;padding:4px 14px;font-size:13px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.menu button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:18px;padding:14px 10px;box-shadow:var(--shadow);cursor:pointer;text-align:center;transition:transform .15s,border-color .15s}
+.menu button:hover{transform:translateY(-2px)}
+.menu button[aria-pressed="true"]{border-color:var(--lav)}
+.menu button.wide{grid-column:1/-1}
+.menu .ic{font-size:26px;display:block}
+.menu .t{font-weight:700;font-size:15px;display:block}
+.menu .d{font-size:12px;color:var(--sub);display:block;line-height:1.5}
+.panel{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:22px 18px;margin-top:8px}
+.panel h2{font-size:19px;margin:0 0 4px;text-align:center}
+.panel .intro{text-align:center;color:var(--sub);font-size:14px;margin:0 0 14px}
+textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--lav-l);border-radius:14px;padding:10px 12px;resize:vertical;min-height:64px;background:#FDFCFF;color:var(--ink)}
+textarea:focus{outline:2px solid var(--lav);border-color:transparent}
+.hint{font-size:12px;color:var(--sub);margin:4px 2px 14px}
+.deck{display:flex;justify-content:center;gap:5px;flex-wrap:nowrap;margin:12px 0 6px;flex-wrap:wrap}
+.back{width:58px;height:92px;border-radius:10px;border:none;cursor:pointer;background:
+  radial-gradient(circle at 50% 50%,var(--gold) 0 7px,transparent 8px),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 6px,transparent 6px 12px),
+  linear-gradient(160deg,var(--lav),var(--lav-d));box-shadow:0 4px 10px rgba(111,91,167,.3);transition:transform .2s}
+.back:hover,.back:focus-visible{transform:translateY(-8px)}
+.back:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pick-msg{text-align:center;font-size:13px;color:var(--sub);margin:4px 0 0}
+.result{display:none;margin-top:18px}
+.result.show{display:block;animation:fade .5s ease}
+.mini{width:54px;height:92px;border-radius:10px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF8,#F7F0FF);box-shadow:0 4px 10px rgba(111,91,167,.2);cursor:pointer;font:inherit;color:var(--ink);padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .2s}
+.mini:hover,.mini:focus-visible{transform:translateY(-6px)}
+.mini:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.mini.sel{outline:3px solid var(--lav);transform:translateY(-6px)}
+.mini .mn{font-size:10px;color:var(--lav-d);font-weight:700}
+.mini .ms{font-size:22px;line-height:1}
+.mini .mj{font-size:11px;font-weight:700;line-height:1.2}
+.mb{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%}.mini.rev .mb{transform:rotate(180deg)}
+.mini .mi{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tap{text-align:center;font-size:13px;color:var(--sub);margin:4px 0 0}
+.main-msg p{white-space:pre-line;font-size:15.5px;line-height:1.95}
+.kws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}.kws span{font-size:13px;background:var(--pink-l);color:#A0566E;border-radius:999px;padding:2px 12px}
+.wk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wk li{font-size:14.5px;border-radius:12px;padding:8px 12px;background:var(--bg)}.wk li b{display:block;font-size:12px;color:var(--lav-d)}.wk li.on{background:var(--lav-l)}.wk li.on b::after{content:" ← 今日のテーマ";color:#B0607A}
+.act{margin-top:12px;background:var(--lav-l);border-radius:14px;padding:10px 14px;font-size:14px}
+.act b{color:var(--lav-d)}
+.read{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;margin-top:14px}
+.read h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.read h3 .tag{font-size:11px;font-weight:500;color:var(--lav-d);background:var(--lav-l);border-radius:999px;padding:1px 10px}
+.read p{margin:0;font-size:15px}
+.read .yn{font-size:26px;margin:0 0 2px}
+.read .close{margin-top:8px;text-align:left;font-size:13px}
+.choose{margin-top:16px;padding:14px 16px}
+.choose summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--lav-d)}
+.seg{display:flex;gap:8px;justify-content:center;margin:14px 0 10px}
+.seg button{font:inherit;font-size:14px;border:none;border-radius:999px;padding:6px 18px;background:var(--lav-l);color:var(--lav-d);cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--lav);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid button{font:inherit;font-size:13px;border:1.5px solid var(--lav-l);background:#FDFCFF;color:var(--ink);border-radius:12px;padding:8px 4px;cursor:pointer;line-height:1.4}
+.grid button b{display:block;color:var(--lav-d);font-size:11px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.face-wrap{display:flex;justify-content:center;margin:6px 0 14px}
+.face{width:150px;height:238px;border-radius:16px;background:linear-gradient(180deg,#FFFDF8,#F7F0FF);border:3px solid var(--gold);box-shadow:0 8px 22px rgba(111,91,167,.25);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 8px;text-align:center;animation:flip .6s ease}
+@keyframes flip{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+.face .num{font-size:18px;color:var(--lav-d);font-weight:700;letter-spacing:.1em}
+.face .sym{font-size:46px}
+.face .jp{font-size:20px;font-weight:700}
+.face .en{font-size:10px;letter-spacing:.12em;color:var(--sub)}
+.fb{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%}.face.rev .fb{transform:rotate(180deg)}
+.face .inner{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pos{display:inline-block;font-size:13px;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.pos.up{background:var(--lav-l);color:var(--lav-d)}
+.pos.rv{background:var(--pink-l);color:#B0607A}
+.answer{text-align:center}
+.yn{font-size:34px;font-weight:700;letter-spacing:.06em;margin:0 0 4px}
+.yn.yes{color:var(--lav-d)} .yn.no{color:#B0607A}
+.q{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--sub);margin:0 0 12px;text-align:left;white-space:pre-wrap}
+.msg{font-size:16px;text-align:left;background:var(--pink-l);border-radius:16px;padding:14px 16px;margin:0}
+.close{font-size:14px;color:var(--lav-d);text-align:center;margin:12px 0 0}
+.rev-note{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;border:none;border-radius:999px;padding:10px 20px;cursor:pointer}
+.btn.main{background:var(--lav);color:#fff}
+.btn.ghost{background:var(--lav-l);color:var(--lav-d)}
+.cta{margin-top:30px;display:grid;gap:12px}
+.cta a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.cta .ic{font-size:30px;flex:none}
+.cta b{display:block;font-size:15px}
+.cta span{font-size:12px;color:var(--sub);line-height:1.6;display:block}
+.cta a.line{background:#EAF8EE}
+.about{margin-top:28px;font-size:13px;color:var(--sub);background:#fff;border-radius:18px;padding:16px 18px}
+.about h3{font-size:14px;color:var(--ink);margin:0 0 6px}
+.about p{margin:0 0 8px}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
-
-<div class="bg-wrap">
-  <div class="bubble b1"></div>
-  <div class="bubble b2"></div>
-  <div class="bubble b3"></div>
-  <div class="bubble b4"></div>
-</div>
-
 <div class="wrap">
-  <header>
-    <span class="moon-deco">🌙</span>
-    <div class="site-title">夜ママうらない</div>
-    <p class="site-sub">毎日がんばる夜ママへ、星からのメッセージ✨<br>あなたはよくやってるよ</p>
-  </header>
-
-  <div class="tabs">
-    <button class="tab-btn 育児 active" onclick="showSection('ikuji')">🍼 今日の育児運</button>
-    <button class="tab-btn 疲れ" onclick="showSection('tsukare')">💆 疲れ度チェック</button>
-    <button class="tab-btn おみくじ" onclick="showSection('omikuji')">📜 ママおみくじ</button>
-    <button class="tab-btn 夜ママ" onclick="showSection('yoru')">🌙 夜ママ運勢</button>
-  </div>
-
-  <!-- 育児運 -->
-  <section id="ikuji" class="section active">
-    <div class="card">
-      <h2 class="section-title">🍼 今日の育児運を占う</h2>
-      <div class="ikuji-grid" id="ikujiGrid">
-        <div class="ikuji-item" onclick="showIkuji('gururi')">
-          <span class="i-emoji">😭</span>
-          <span class="i-name">ぐずり予報</span>
-          <span class="i-sub">今日は泣く？</span>
-        </div>
-        <div class="ikuji-item" onclick="showIkuji('nenne')">
-          <span class="i-emoji">💤</span>
-          <span class="i-name">お昼寝運</span>
-          <span class="i-sub">寝てくれる？</span>
-        </div>
-        <div class="ikuji-item" onclick="showIkuji('gohan')">
-          <span class="i-emoji">🥣</span>
-          <span class="i-name">ごはん運</span>
-          <span class="i-sub">食べてくれる？</span>
-        </div>
-        <div class="ikuji-item" onclick="showIkuji('mama')">
-          <span class="i-emoji">💕</span>
-          <span class="i-name">ママ運全体</span>
-          <span class="i-sub">今日のトータル</span>
-        </div>
-      </div>
-      <div class="ikuji-result" id="ikujiResult">
-        <div class="sparkles" id="ikujiSparkle"></div>
-        <span class="result-big-emoji" id="ikujiEmoji"></span>
-        <div class="result-heading" id="ikujiHeading"></div>
-        <div class="fortune-stars" id="ikujiStars"></div>
-        <div class="msg-box" id="ikujiMsg"></div>
-        <div style="text-align:center">
-          <span class="advice-tag tag-pink" id="ikujiTag"></span>
-        </div>
-        <button class="reset-btn" onclick="resetIkuji()">← 別の運勢を見る</button>
-      </div>
-    </div>
+  <section class="panel" aria-label="カードを引く">
+    <h2>カードを1枚えらんでね</h2>
+    <div class="deck" id="deck"></div>
+    <p class="tap">気になる1枚をタップしてね</p>
   </section>
 
-  <!-- 疲れチェック -->
-  <section id="tsukare" class="section">
-    <div class="card">
-      <h2 class="section-title">💆 ママの疲れ度チェック</h2>
-
-      <div class="tsukare-q">😴 昨夜の睡眠は？</div>
-      <div class="tsukare-options" id="sleep-opts">
-        <div class="tsukare-opt" data-group="sleep" data-val="3" onclick="selectOpt(this)">3時間未満</div>
-        <div class="tsukare-opt" data-group="sleep" data-val="5" onclick="selectOpt(this)">3〜5時間</div>
-        <div class="tsukare-opt" data-group="sleep" data-val="7" onclick="selectOpt(this)">5〜7時間</div>
-        <div class="tsukare-opt" data-group="sleep" data-val="9" onclick="selectOpt(this)">7時間以上</div>
-      </div>
-
-      <div class="tsukare-q">🍽️ 今日ちゃんとごはん食べた？</div>
-      <div class="tsukare-options">
-        <div class="tsukare-opt" data-group="meshi" data-val="1" onclick="selectOpt(this)">食べてない</div>
-        <div class="tsukare-opt" data-group="meshi" data-val="2" onclick="selectOpt(this)">子どものこし食べ</div>
-        <div class="tsukare-opt" data-group="meshi" data-val="3" onclick="selectOpt(this)">なんとか食べた</div>
-      </div>
-
-      <div class="tsukare-q">💬 今日大人と話した？</div>
-      <div class="tsukare-options">
-        <div class="tsukare-opt" data-group="hanashi" data-val="1" onclick="selectOpt(this)">ほぼゼロ</div>
-        <div class="tsukare-opt" data-group="hanashi" data-val="2" onclick="selectOpt(this)">ちょっとだけ</div>
-        <div class="tsukare-opt" data-group="hanashi" data-val="3" onclick="selectOpt(this)">わりと話せた</div>
-      </div>
-
-      <button class="btn-uranai btn-lav" onclick="calcTsukare()" style="margin-top:8px">✨ 疲れ度を診断する</button>
-
-      <div class="tsukare-result" id="tsukareResult">
-        <div class="tsukare-level">
-          <div class="level-label">今日の疲れ度</div>
-          <div class="level-bar-wrap">
-            <div class="level-bar" id="tsukareBar" style="width:0%"></div>
-          </div>
-          <div class="level-num" id="tsukareNum"></div>
-        </div>
-        <div class="msg-box" id="tsukareMsg"></div>
-        <div style="text-align:center;margin-top:12px">
-          <span class="advice-tag tag-lav" id="tsukareTag"></span>
-        </div>
-        <button class="reset-btn" onclick="resetTsukare()">← もう一度チェック</button>
-      </div>
+  <section class="result" id="result" aria-live="polite">
+    <div class="panel">
+      <div class="face-wrap"><div class="face" id="face"><div class="fb"><div class="inner"><span class="num" id="f-num"></span><span class="sym" id="f-sym"></span></div><div class="inner"><span class="jp" id="f-jp"></span><span class="en" id="f-en"></span></div></div></div></div>
+      <div class="answer"><span class="pos" id="pos"></span></div>
+      <div class="kws" id="kws"></div>
     </div>
-  </section>
-
-  <!-- おみくじ -->
-  <section id="omikuji" class="section">
-    <div class="card">
-      <h2 class="section-title">📜 ママおみくじ</h2>
-      <div class="omikuji-box" id="omikujiBox">
-        <p class="omikuji-hint">おみくじをタップして引いてね🌸</p>
-        <div class="omikuji-scroll" onclick="drawOmikuji()">🎋</div>
-      </div>
-      <div class="omikuji-result" id="omikujiResult">
-        <div class="sparkles">🌸 🌸 🌸</div>
-        <div class="kuji-rank" id="kujiRank"></div>
-        <div class="kuji-word" id="kujiWord"></div>
-        <div class="msg-box" id="kujiMsg"></div>
-        <div style="text-align:center;margin-top:12px">
-          <span class="advice-tag tag-mint" id="kujiTag"></span>
-        </div>
-        <button class="reset-btn" onclick="resetOmikuji()">← もう一度引く</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 夜ママ -->
-  <section id="yoru" class="section">
-    <div class="yoru-header">
-      <span class="yoru-moon">🌙</span>
-      <div class="yoru-title">夜ママタイム占い</div>
-      <div class="yoru-sub">子どもが寝たあとの、夜ママだけの時間</div>
-    </div>
-    <div class="card">
-      <div class="yoru-time-label">今夜の子どもの寝かしつけは？</div>
-      <div class="time-options">
-        <div class="time-opt" data-val="easy" onclick="selectTime(this)">すんなり寝た</div>
-        <div class="time-opt" data-val="normal" onclick="selectTime(this)">まあまあ</div>
-        <div class="time-opt" data-val="hard" onclick="selectTime(this)">苦労した…</div>
-        <div class="time-opt" data-val="notyet" onclick="selectTime(this)">まだ寝てない</div>
-      </div>
-      <button class="btn-uranai btn-night" onclick="calcYoru()">🌙 夜ママ運勢を見る</button>
-      <div class="yoru-result" id="yoruResult">
-        <div class="yoru-card">
-          <div class="yoru-stars" id="yoruStars"></div>
-          <div class="yoru-msg" id="yoruMsg"></div>
-          <div class="yoru-lucky" id="yoruLucky"></div>
-        </div>
-        <button class="reset-btn" onclick="resetYoru()">← もう一度占う</button>
-      </div>
-    </div>
+    <div id="reads"></div>
+    <div class="actions"><button class="btn main" id="again">もう一度引く</button></div>
   </section>
 </div>
-
-<div style="position:relative;z-index:10;max-width:480px;margin:0 auto;padding:0 18px 32px;">
-  <a href="https://line.me/R/ti/p/@nkx0601t" target="_blank" style="
-    display:block;
-    background: linear-gradient(135deg, #06C755, #00a040);
-    border-radius: 24px;
-    padding: 22px 24px;
-    text-align: center;
-    text-decoration: none;
-    box-shadow: 0 8px 28px rgba(6,199,85,0.35);
-    transition: all 0.3s;
-  " onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
-    <div style="font-size:1.6rem;margin-bottom:6px;">🐰💚</div>
-    <div style="font-family:'Hina Mincho',serif;font-size:1.1rem;color:white;font-weight:600;margin-bottom:4px;">もっと詳しく占いたい夜ママへ</div>
-    <div style="font-size:0.82rem;color:rgba(255,255,255,0.9);margin-bottom:14px;">LINE登録で特別なメッセージをお届け🌙</div>
-    <div style="
-      display:inline-block;
-      background:white;
-      color:#06C755;
-      font-family:'Klee One',cursive;
-      font-weight:700;
-      font-size:0.95rem;
-      padding:10px 28px;
-      border-radius:50px;
-      letter-spacing:0.05em;
-    ">＼ LINE登録はこちら ／</div>
-  </a>
-</div>
-<footer>🌙 夜ママうらない ✦ ひとりじゃないよ、毎日おつかれさま 🌙</footer>
 
 <script>
-// ===== タブ =====
-function showSection(id) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelector('.tab-btn.' + (id === 'ikuji' ? '育児' : id === 'tsukare' ? '疲れ' : id === 'omikuji' ? 'おみくじ' : '夜ママ')).classList.add('active');
-}
-
-// ===== 育児運 =====
-const ikujiData = {
-  gururi: [
-    { emoji:'😊', heading:'ぐずり予報：おだやか', stars:'⭐⭐⭐⭐⭐', msg:'今日は比較的穏やかな日になりそう！もしぐずっても、短時間で落ち着いてくれる気配が。ママの穏やかな声が一番の魔法だよ🌸', tag:'💕 抱っこしながら深呼吸' },
-    { emoji:'😅', heading:'ぐずり予報：やや波あり', stars:'⭐⭐⭐', msg:'午前中か夕方、ちょっと荒れそうな予感…。でも大丈夫！ぐずりはちゃんと気持ちを伝えようとしてるサイン。受け止めてあげるだけで十分だよ。', tag:'🎵 好きな歌を一緒に歌う' },
-    { emoji:'😭', heading:'ぐずり予報：嵐の予感', stars:'⭐⭐', msg:'今日は泣き声多めかも…。でもこれ、ちゃんと成長してる証拠！ぐずりのピークは必ず過ぎるから、ママも一緒に深呼吸して。無理しなくていいよ。', tag:'🍵 子どもが落ち着いたらお茶休憩' },
-  ],
-  nenne: [
-    { emoji:'💤', heading:'お昼寝運：ぐっすり◎', stars:'⭐⭐⭐⭐⭐', msg:'今日はお昼寝がうまくいく予感！その間にちょっとだけ自分時間が取れそう。横になるだけでもOK、ちゃんと休んでね🌙', tag:'💆 一緒にゴロンして充電' },
-    { emoji:'😪', heading:'お昼寝運：ちょっと短め', stars:'⭐⭐⭐', msg:'寝てくれるけど短めかも。抱っこでうとうと…という展開もあるかな。腕が疲れたら授乳クッションをフル活用して！', tag:'🎶 ホワイトノイズで助けてもらう' },
-    { emoji:'🙈', heading:'お昼寝運：今日は手強い', stars:'⭐⭐', msg:'今日はなかなか寝てくれない日かも…。そんな日は無理に寝かそうとしなくてOK！一緒にゴロゴロする時間も立派な休憩だよ。', tag:'🌿 外の空気を吸うとリセットできるかも' },
-  ],
-  gohan: [
-    { emoji:'🥣', heading:'ごはん運：完食の予感！', stars:'⭐⭐⭐⭐⭐', msg:'今日は食べてくれそう！作ったもの食べてもらえるって本当に嬉しいよね。ママのごはんが一番の栄養だよ🌸', tag:'✨ 今日のごはん、えらい！' },
-    { emoji:'😶', heading:'ごはん運：まあまあかな', stars:'⭐⭐⭐', msg:'全部は食べないかもしれないけど、気にしないで！今日食べなかったものが明日食べられるようになったりするから。長い目で見てね。', tag:'🍌 バナナは最強の保険' },
-    { emoji:'🙅', heading:'ごはん運：今日は難しい日', stars:'⭐⭐', msg:'今日は食べムラが出そう…。でも食べさせることより、一緒に食卓につくことの方が大事！食べなくても座ってくれたらOK！', tag:'💛 ママが笑顔なら大丈夫' },
-  ],
-  mama: [
-    { emoji:'🌸', heading:'今日のママ運：最高！', stars:'⭐⭐⭐⭐⭐', msg:'今日のあなたは運気絶好調！子どもとの時間がかけがえなく感じられそう。小さな幸せに気づける日。その笑顔が家族みんなの太陽だよ🌞', tag:'💕 今日の自分を褒めてあげて' },
-    { emoji:'🌤️', heading:'今日のママ運：まずまず◎', stars:'⭐⭐⭐⭐', msg:'安定感のある一日になりそう。特別なことはなくても、ちゃんとこなせてる自分はすごい！日常を守ることって、本当に大事な仕事だよ。', tag:'🍵 おやつの時間を大切に' },
-    { emoji:'🌧️', heading:'今日のママ運：充電日', stars:'⭐⭐⭐', msg:'今日はちょっとペースを落としてOKな日。完璧にやらなくていい！ご飯がレトルトでも、部屋が散らかってても、ちゃんと生きてたらそれで100点。', tag:'🌙 今夜は早めに寝て' },
-  ],
-};
-
-function showIkuji(type) {
-  const pool = ikujiData[type];
-  const d = pool[Math.floor(Math.random() * pool.length)];
-  const sparkles = { gururi:'😭 😊 😭', nenne:'💤 ✨ 💤', gohan:'🥣 🌸 🥣', mama:'💕 🌟 💕' };
-  document.getElementById('ikujiSparkle').textContent = sparkles[type];
-  document.getElementById('ikujiEmoji').textContent = d.emoji;
-  document.getElementById('ikujiHeading').textContent = d.heading;
-  document.getElementById('ikujiStars').textContent = d.stars;
-  document.getElementById('ikujiMsg').textContent = d.msg;
-  document.getElementById('ikujiTag').textContent = d.tag;
-  document.getElementById('ikujiGrid').style.display = 'none';
-  const r = document.getElementById('ikujiResult');
-  r.classList.add('show');
-  r.scrollIntoView({ behavior:'smooth', block:'nearest' });
-}
-function resetIkuji() {
-  document.getElementById('ikujiGrid').style.display = 'grid';
-  document.getElementById('ikujiResult').classList.remove('show');
-}
-
-// ===== 疲れチェック =====
-const selectedOpts = {};
-function selectOpt(el) {
-  const group = el.dataset.group;
-  document.querySelectorAll(`[data-group="${group}"]`).forEach(e => e.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedOpts[group] = parseInt(el.dataset.val);
-}
-
-function calcTsukare() {
-  const sleep = selectedOpts.sleep || 5;
-  const meshi = selectedOpts.meshi || 2;
-  const hanashi = selectedOpts.hanashi || 2;
-
-  // 疲れ度（逆算：数値低いほど疲れてる）
-  const rawScore = sleep + meshi * 10 + hanashi * 10;
-  const maxScore = 9 + 30 + 30;
-  const minScore = 3 + 10 + 10;
-  const pct = Math.round(100 - ((rawScore - minScore) / (maxScore - minScore)) * 100);
-  const level = pct;
-
-  let color, msg, tag;
-  if (level >= 80) {
-    color = '#e57373';
-    msg = '今日はかなり消耗してる😢 それでもここまでやってきたあなたは本当にすごい。今夜は子どもが寝たら、何も考えずに横になって。ゆっくり休むことが明日への一番の準備だよ。';
-    tag = '🛁 今夜は湯船に5分だけでも浸かって';
-  } else if (level >= 55) {
-    color = '#f0a060';
-    msg = '結構がんばってる日だね！ちゃんと自分を労われてる部分もあるけど、無理してる部分もありそう。完璧じゃなくていいから、「まあいっか」を口癖にしてみて🌸';
-    tag = '☕ 温かいものを飲む時間を作って';
-  } else {
-    color = '#81b894';
-    msg = '今日は比較的ゆとりがある日だね！でも調子がいい日こそ無理しないで。今夜ちょっとだけ自分の好きなことをする時間を作ってみて✨';
-    tag = '💕 今日の自分に「よくやったね」と言って';
-  }
-
-  document.getElementById('tsukareBar').style.width = level + '%';
-  document.getElementById('tsukareBar').style.background = `linear-gradient(90deg, ${color}80, ${color})`;
-  document.getElementById('tsukareNum').textContent = `疲れ度 ${level}%`;
-  document.getElementById('tsukareMsg').textContent = msg;
-  document.getElementById('tsukareTag').textContent = tag;
-
-  const r = document.getElementById('tsukareResult');
-  r.classList.add('show');
-  r.scrollIntoView({ behavior:'smooth', block:'nearest' });
-}
-
-function resetTsukare() {
-  document.querySelectorAll('.tsukare-opt').forEach(e => e.classList.remove('selected'));
-  Object.keys(selectedOpts).forEach(k => delete selectedOpts[k]);
-  document.getElementById('tsukareResult').classList.remove('show');
-}
-
-// ===== おみくじ =====
-const omikujiData = [
-  { rank:'大吉 🌸', word:'今日のあなたは太陽みたいな存在', msg:'育児の大変さをちゃんとわかってるから、こんなに頑張れてる。今日は何かひとつ、自分が「嬉しい」と感じることをしてみて。それがあなたへのご褒美。', tag:'🌸 今日のラッキーアイテム：温かいドリンク' },
-  { rank:'中吉 ✨', word:'小さな積み重ねが宝物になる日', msg:'今日うまくいかないことがあっても、それもぜんぶ経験値。子どもの笑顔をひとつ見られたら、もう十分な一日だよ。焦らなくて大丈夫！', tag:'💛 今日のラッキーアイテム：黄色いもの' },
-  { rank:'吉 🌼', word:'流れに乗るのが今日のコツ', msg:'計画通りにいかない日も、そのまま流れに乗ってみて。完璧なお母さんじゃなくていい。ありのままのあなたが、一番の安心感を子どもに与えてるよ。', tag:'🌿 今日のラッキーアイテム：グリーン系' },
-  { rank:'小吉 🍀', word:'ゆっくりが今日のおまもり', msg:'今日は急がなくていい日。のんびりペースで過ごすことが、実は一番うまくいく秘訣かも。子どもと一緒にだらーっとする時間も、立派な育児だよ！', tag:'🍵 今日のラッキーアイテム：お気に入りのカップ' },
-  { rank:'末吉 🌙', word:'今夜はゆっくり休んでね', msg:'今日はちょっと疲れが出やすい日かも。でも「末吉」って実は伸びしろがある証拠！今夜子どもが寝たら、好きなものを食べて、早めに休んで。明日はきっとよくなるよ。', tag:'🌙 今日のラッキーアイテム：夜空を見上げること' },
+const DATA = {"月曜：今週のあなたへのメッセージ": {"intro": "新しい週のスタートに、今週のあなたへのメッセージを一枚引きます。", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "今週は「とりあえずやってみる」がうまくいく週。準備が完璧じゃなくても、一歩出してみて大丈夫。", "rev": "勢いで決めたくなったら、ひと呼吸。今週は予定を詰め込みすぎないのがコツです。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "あなたの手元には、もう必要なものがそろっています。今週は小さく始めたことが形になりやすいよ。", "rev": "やりたいことが多すぎて手が止まりそうなら、今週はひとつだけに絞ってみて。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "今週は直感がさえる週。「なんとなくこっち」の感覚を信じてみてください。", "rev": "頭の中でぐるぐる考えすぎているかも。メモに書き出すと、すっと整理できそう。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "今週は自分を満たすことが、まわりを満たすことにつながる週。おいしいものを食べてね。", "rev": "人のお世話でいっぱいいっぱいなら、今週は自分の分も確保して大丈夫。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "今週は段取り力が光る週。やることリストを作ると、気持ちまで落ち着きます。", "rev": "全部自分でやらなきゃと力が入りすぎかも。任せられることは任せていい週です。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "困ったら誰かに聞いてみて。今週は人からのアドバイスがヒントになりそう。", "rev": "「こうあるべき」に縛られていない？今週は自分のやり方で大丈夫。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "今週は「好き」で選ぶとうまくいく週。迷ったら、心がときめくほうへ。", "rev": "迷いが出やすい週。決めきれないことは、無理に今週決めなくてもOK。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "今週は前に進む力が強い週。気になっていたこと、思い切って動かしてみて。", "rev": "気持ちだけ先走って空回りしそうなら、スピードを少し落として大丈夫。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "あなたのやさしさが、いちばんの強さになる週。焦らず、じっくりいきましょう。", "rev": "がまんが続いていませんか。今週は弱音を吐いてもいい週です。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "今週はひとりの時間が宝物になる週。5分だけでも、自分のための時間をとってね。", "rev": "ひとりで抱え込みがちかも。今週は誰かにちょっと話してみて。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "流れが変わり始める週。ちょっとしたラッキーに気づけるよう、アンテナを立てておいて。", "rev": "思い通りにいかなくても、それはタイミングの問題。今週は流れに任せてOK。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "今週はバランスを意識すると整う週。仕事と休み、半分ずつくらいがちょうどいい。", "rev": "自分にばかり厳しくなっていない？今週は自分にも公平にいきましょう。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "今週は「待つ」が正解の週。止まっているように見えても、ちゃんと準備は進んでいます。", "rev": "報われない気がしても大丈夫。見方をひとつ変えると、楽になれそう。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "何かがひと区切りつく週。終わりは、新しいことが入ってくるスペースです。", "rev": "変わるのがこわい気持ちもあって当然。今週はゆっくり準備する週にしよう。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "今週は「ほどほど」がいちばんの週。頑張るのも休むのも、ちょうどよくいきましょう。", "rev": "ペースが乱れやすい週かも。寝る時間だけでも整えると、全体が楽になります。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "ついついやめられないもの、ありませんか。今週はそれに気づくだけでOK。", "rev": "抜け出したかったことから、少し距離が置ける週。小さな一歩で大丈夫。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "予定外のことが起きても、それは見直しのチャンス。今週は柔軟にいこう。", "rev": "もやもやの原因がはっきりしそうな週。無理に取りつくろわなくて大丈夫。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "今週は希望が見えてくる週。小さな「楽しみ」をひとつ予定に入れてみて。", "rev": "自信をなくしかけているかも。今週は、できたことを1日ひとつ数えてみて。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "なんとなく不安になりやすい週。それはあなたが繊細に感じ取れている証拠です。", "rev": "もやもやが少しずつ晴れていく週。見えなかったことが見えてきそう。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "今週は明るいエネルギーに満ちた週。笑顔でいると、いいことが寄ってきそう。", "rev": "元気が出ない日があっても大丈夫。お日さまにあたるだけでも十分です。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "今週はもう一度チャンスが来る週。前にあきらめたこと、思い出してみて。", "rev": "過去の選択を責めなくて大丈夫。今週は「あれでよかった」と思ってみて。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "今週はひとつの区切りを迎える週。ここまで来た自分を、ちゃんとほめてあげて。", "rev": "あと少しで仕上がりそうなことがありそう。焦らず、最後まで丁寧にいこう。"}]}, "火曜：今、手放していいこと": {"intro": "頑張りすぎている人へ。今、手放していいことを一枚引きます。", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "「ちゃんと計画してから」を手放してOK。思いつきで動いても、意外となんとかなります。", "rev": "「失敗したらどうしよう」を手放して。うまくいかなくても、やり直せば大丈夫。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "「まだ自分には早い」を手放して。もうできる力は持っています。", "rev": "全部を器用にこなそうとするのは、手放していいよ。できないことがあって当然。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "人の意見を全部聞こうとするのを手放して。答えはあなたの中にあります。", "rev": "「わかってもらえない」と抱え込む気持ち、少し手放してみて。言葉にすれば伝わることもあります。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "自分を後回しにするクセを手放して。あなたが満たされると、家族もうれしい。", "rev": "「母親だからこうしなきゃ」は手放していい。手を抜くのも愛情です。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "「全部自分で管理しなきゃ」を手放して。少しくらい崩れても回ります。", "rev": "思い通りにしようとする力み、手放してOK。ゆるめたほうがうまくいくこともあります。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "ひとりで正解を探すのは手放して。頼れる人に聞いていいんです。", "rev": "「普通はこう」という思い込みを手放して。あなたの家のやり方でいい。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "「どっちが正しいか」で悩むのは手放して。好きなほうを選んでOK。", "rev": "人に合わせすぎる気持ちを手放して。あなたの気持ちも大事にしてね。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "迷っている時間を手放して。決めたら、あとは進むだけです。", "rev": "「止まったら負け」を手放して。ブレーキを踏むのも立派な運転です。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "「強くいなきゃ」を手放して。やさしいままのあなたで十分強い。", "rev": "がまんを手放していい日です。イライラするのは、それだけ頑張ってきた証拠。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "人付き合いの義務感、少し手放していいよ。ひとりの時間も必要です。", "rev": "「誰にも頼れない」を手放して。声をかければ、手を貸してくれる人はいます。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "コントロールできないことへの心配を手放して。流れはちゃんと動いています。", "rev": "「なんで私ばっかり」を手放して。今はたまたま、タイミングが合わないだけ。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "白黒つけたい気持ちを手放して。グレーのままでいいこともあります。", "rev": "自分を責める気持ちを手放して。あなたは十分よくやっています。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "「早く結果を出さなきゃ」を手放して。今は待つ時期です。", "rev": "意味のないがまんは手放していい。報われない努力は、やめてもいいんです。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "もう役目を終えたものを手放して。習慣でも、持ち物でも、考え方でも。", "rev": "「変わらなきゃ」という焦りを手放して。変わるのはゆっくりで大丈夫。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "「全部100点で」を手放して。60点で回していけば十分です。", "rev": "無理なスケジュールを手放して。予定をひとつ減らすだけで、だいぶ楽になります。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "ついだらだら見てしまうスマホ時間、少しだけ手放してみて。", "rev": "しがみついていたものを手放せそうなとき。軽くなる準備はできています。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "「こうなるはずだった」を手放して。予定通りじゃなくても、大丈夫。", "rev": "取りつくろう元気、手放していいよ。崩れてもいいところは崩していい。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "「どうせ無理」を手放して。小さな希望、持っていていいんです。", "rev": "人と比べる気持ちを手放して。あなたのペースで光ればいい。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "まだ起きていないことへの不安、手放して大丈夫。今日のことだけ考えよう。", "rev": "疑う気持ちを少し手放して。思っているより、まわりはあなたの味方です。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "「楽しんじゃいけない」を手放して。笑っていいし、楽しんでいい。", "rev": "無理に明るくふるまうのを手放して。元気じゃない日があっていい。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "過去の後悔を手放して。今日からまた始められます。", "rev": "「あのときこうしていれば」を手放して。その時のあなたは、ベストを尽くしていました。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "「まだ足りない」を手放して。もう十分、ここまで来ています。", "rev": "完璧に終わらせたい気持ちを手放して。8割で「完成」にしていいよ。"}]}, "水曜：あなたの隠れた魅力": {"intro": "週の真ん中、自分のよさを再発見する日。あなたの隠れた魅力を一枚引きます。", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "あなたの魅力は、まっさらな好奇心。新しいことを楽しめる力は、まわりも明るくします。", "rev": "自由でいたい気持ちは、あなたらしさの証。型にはまらないところが魅力です。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "あるものでなんとかしちゃう工夫力。冷蔵庫の残りでごはんを作れるのも、立派な才能です。", "rev": "アイデアがあふれる人。まだ形にしていない「やりたい」は、全部あなたの宝物です。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "人の気持ちを察する力。言葉にしなくても気づけるあなたに、救われている人がいます。", "rev": "静かに考え抜く深さが魅力。すぐに答えを出さないのは、慎重さの表れです。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "まわりを安心させる包容力。あなたがいるだけで、場がやわらかくなります。", "rev": "本当は人一倍、愛情深い人。だからこそ疲れやすいのかもしれません。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "いざというときの頼もしさ。家族の毎日を回しているのは、ちゃんとあなたの力です。", "rev": "責任感の強さが魅力。少し肩の力を抜いても、その魅力は消えません。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "人に寄り添える誠実さ。あなたの言葉に励まされた人、きっといます。", "rev": "自分の頭で考えられる人。人と違う意見を持てるのは、あなたの強みです。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "一緒にいて楽しい人。あなたの笑顔に会いたい人がいます。", "rev": "迷えるのは、どちらも大切にしたいから。そのやさしさが魅力です。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "決めたらやりきる行動力。気づいたら前に進んでいるあなたは、すごいです。", "rev": "熱い気持ちを持っている人。空回りしても、その情熱はちゃんと伝わっています。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "怒らずに受け止められる心の強さ。それは誰にでもできることじゃありません。", "rev": "本当は繊細で、がまん強い人。弱いところを見せられるのも魅力です。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "自分の世界を持っている人。こだわりや好きなものが、あなたの深みになっています。", "rev": "ひとりで考えすぎちゃうのは、まじめな証拠。その誠実さに気づいている人はいます。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "変化に乗れる柔軟さ。状況が変わっても、なんとかやってきた経験が力です。", "rev": "浮き沈みを経験してきた分、人の痛みがわかる人。それが魅力です。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "公平で、筋が通っている人。あなたの判断は、まわりから信頼されています。", "rev": "自分にも人にも誠実でいたい人。その真っすぐさが魅力です。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "人とは違う視点を持っている人。あなたの「そういう見方もあるね」が、誰かを楽にします。", "rev": "粘り強さが魅力。報われない時期も投げ出さずにきたあなたは、強いです。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "何度でも生まれ変われる人。つらい時期を越えてきた経験が、あなたの深さです。", "rev": "大事なものを大事にし続けられる人。手放せないのは、愛情が深いから。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "人と人をつなぐバランス感覚。あなたがいると、場がまるく収まります。", "rev": "いろんな役割をこなしてきた器用さ。だからこそ、疲れたら休んでね。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "ハマると一途なところ。好きなものにまっすぐなのは、魅力です。", "rev": "自分のクセに気づける人。それは変われる力を持っているということ。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "ピンチに強い人。思いがけないことが起きても、立て直してきた力があります。", "rev": "本音を隠さない正直さ。それは、まわりにとっても救いになっています。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "まわりに希望を与える人。あなたの何気ないひとことが、誰かの光になっています。", "rev": "自分では気づいていない輝きがある人。人からほめられたこと、思い出してみて。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "感受性の豊かさ。人が見落とす小さな変化に気づけるのは、あなたの才能です。", "rev": "不安を知っているからこそ、人の不安にも寄り添える人です。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "まわりを照らす明るさ。あなたが笑うと、家の空気が変わります。", "rev": "本当は無邪気で、楽しむのが上手な人。その笑顔、隠さなくていいよ。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "何度でも立ち上がれる人。もう一度やってみる勇気が、あなたの魅力です。", "rev": "過去から学べる人。後悔した経験も、ちゃんとあなたの力になっています。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "いろんな経験を自分のものにしてきた人。そのすべてが、あなたの魅力です。", "rev": "まだ伸びしろがたっぷりある人。これからが楽しみな魅力の持ち主です。"}]}, "木曜：今のあなたに必要な休息": {"intro": "疲れた心をいたわる日。今のあなたに必要な休息を一枚引きます。", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "予定のない時間が必要。目的なく散歩したり、ぼーっとしたりしてみて。", "rev": "あれこれ動きすぎて疲れているかも。今日は新しいことを始めず、ゆっくりで。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "手を動かす休息がおすすめ。お絵かきや料理など、好きなものを作る時間をとって。", "rev": "頭がフル回転しすぎ。スマホを置いて、5分だけ目を閉じてみて。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "静かな時間が必要。音を消して、お茶を一杯ゆっくり飲んでみて。", "rev": "考えすぎて疲れている合図。日記やメモに気持ちを書き出すと軽くなります。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "五感を満たす休息を。いい香りのハンドクリームや、好きなおやつでほっとして。", "rev": "人のお世話で疲れていない？今日は自分が甘やかされる番です。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "生活リズムを整える休息を。今夜はいつもより30分早く寝てみて。", "rev": "気を張りすぎて肩がガチガチかも。肩をぐるっと回して、力を抜いて。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "安心できる人とのおしゃべりが休息に。話すだけで心がほぐれます。", "rev": "「ちゃんと休まなきゃ」も手放して。ゴロゴロするのも立派な休息です。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "好きなものに触れる時間を。好きな音楽や推しの動画で、心をゆるめて。", "rev": "人間関係で気疲れしているかも。今日は連絡を返すのを後回しにしても大丈夫。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "体を動かしてリフレッシュ。ちょっと外に出るだけで、気分が切り替わります。", "rev": "走り続けてきた心にブレーキを。今日は「何もしない」をやってみて。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "自分をいたわる時間を。湯船にゆっくりつかって、今日の自分をほめてあげて。", "rev": "がまんで疲れているサイン。泣きたいときは泣いていいんです。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "ひとりになれる時間が必要。トイレでもお風呂でも、5分だけでも自分だけの時間を。", "rev": "ひとりで抱え込みすぎて疲れているかも。誰かに「疲れた」と言ってみて。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "いつもと違うことで気分転換を。帰り道を変えるだけでもOK。", "rev": "流れが悪いときは無理に動かず休むのが正解。今日は省エネでいきましょう。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "頑張りと休みのバランスを見直して。今日は休みのほうに少し傾けていい日。", "rev": "自分を責めて疲れていませんか。今日は「よくやってる」と声に出してみて。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "横になる休息が必要。5分でもいいので、体をまっすぐにして休ませて。", "rev": "休めないことにモヤモヤしているかも。できる範囲で、手を抜けるところを探して。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "何かを手放す休息を。いらないものをひとつ捨てるだけで、心も軽くなります。", "rev": "変化続きで疲れているかも。今日はいつも通りのことだけして、安心して過ごして。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "水分と温かさを。白湯や温かい飲み物で、体の中からほっとして。", "rev": "ペースが乱れているサイン。食事や睡眠、どれかひとつだけ整えてみて。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "ついつい夜ふかし、していませんか。今夜はスマホを置いて早めに休んでね。", "rev": "ダラダラする自分を許してあげて。たまには思いきりサボるのも休息です。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "心の大掃除が必要なとき。モヤモヤを誰かに話すか、紙に書いて吐き出して。", "rev": "限界が近いサインかも。今日は家事をひとつ減らしても大丈夫。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "空を見上げる休息を。夜なら星や月を、昼なら雲を、ちょっと眺めてみて。", "rev": "心が疲れて元気が出ないとき。小さな楽しみをひとつ、今日に入れてみて。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "睡眠が何よりの休息。今夜はゆっくり眠れるよう、部屋を暗めにしてみて。", "rev": "不安で疲れている心に、安心を。好きな人の声を聞いたり、ぬくもりに触れたりして。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "日差しを浴びる休息を。ベランダに出て、ほんの少しお日さまにあたってみて。", "rev": "元気なふりで疲れているかも。今日はテンション低めで過ごしていいよ。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "昔好きだったことで休息を。子どもの頃に好きだった遊びや音楽を思い出してみて。", "rev": "過去を振り返りすぎて疲れているかも。今日は「今」だけに集中しよう。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "ひと区切りのご褒美休息を。頑張った自分に、小さなご褒美をあげてね。", "rev": "あと少しのところで疲れているかも。最後の一歩の前に、ひと休みして大丈夫。"}]}, "金曜：週末のあなたへのアドバイス": {"intro": "今週もおつかれさまでした。週末を迎える前に、週末のあなたへのアドバイスを一枚引きます。", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "週末は思いつきで動くのが吉。ふらっと出かけた先で、いい発見がありそう。", "rev": "予定を詰め込みすぎないで。週末は「何もしない時間」を残しておいてね。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "やってみたかったことを始めるのにいい週末。小さく試してみて。", "rev": "あれもこれもやろうとすると疲れちゃう。週末のやることは、ひとつに絞ろう。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "静かに過ごす週末がおすすめ。本を読んだり、家でのんびりしたりして。", "rev": "考えごとは週末に持ち越さないで。金曜のうちにメモに書いて、頭から出しておこう。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "おいしいものを食べる週末に。たまには外食やテイクアウトで、自分をねぎらって。", "rev": "家族のための週末になりがちなら、30分だけ自分のための時間を確保して。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "週末に来週の段取りを軽くしておくと、月曜が楽になります。ほんの10分でOK。", "rev": "週末まで「ちゃんとしなきゃ」はお休み。家がちょっと散らかっていても大丈夫。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "会いたい人に会う週末に。家族や友だちとのおしゃべりが、いい充電になります。", "rev": "行事やお付き合いに疲れたら、断る勇気も大事。週末はあなたのものです。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "大切な人との時間を楽しむ週末に。ふたりで、または家族で、笑える時間を作って。", "rev": "誰かに合わせすぎないで。週末のひとつくらいは、あなたが選んでいいんです。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "ちょっと遠出するのに向いた週末。いつもより少し足をのばしてみて。", "rev": "週末まで急がなくて大丈夫。のんびり移動、ゆっくり行動でいこう。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "子どもとじっくり向き合える週末に。イライラしても、深呼吸ひとつで乗り切れそう。", "rev": "がまんしすぎた週の終わり。週末は自分の気持ちを優先していい日です。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "ひとり時間を楽しむ週末に。家族に少し任せて、ひとりカフェもおすすめ。", "rev": "こもりすぎに注意。ちょっとだけ外の空気を吸うと、気分が変わります。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "いいタイミングがめぐってくる週末。誘われたら、乗ってみると楽しいことが。", "rev": "予定が変わってもイライラしないで。変更の先に、思わぬいいことがあるかも。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "お金や時間の使い方を見直すのにいい週末。レシートを整理するだけでもスッキリ。", "rev": "家族と役割分担を話してみる週末に。あなたばかりが頑張らなくていいんです。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "週末は無理に動かず、ゆっくり休むのが正解。休むことも予定のひとつ。", "rev": "思い通りにならない週末でも大丈夫。見方を変えれば、楽しめるポイントがあります。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "週末はリセットにぴったり。いらないものをひとつ手放して、気分を一新しよう。", "rev": "変えたいけど変えられないことは、週末は置いておいて。今はゆっくりでいい。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "遊びと休みをほどよく混ぜた週末に。午前に出かけたら、午後はのんびり。", "rev": "週末の夜ふかしに注意。月曜の自分のために、寝る時間だけは守ろう。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "週末くらい、好きなものを思いきり楽しんでOK。ただし、ほどほどにね。", "rev": "ついやっちゃうクセから離れる週末に。スマホを置く時間を少しだけ作ってみて。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "予定通りにいかなくても、それも週末の楽しみ。ハプニングを笑い話にしよう。", "rev": "週末に溜まったモヤモヤを出しきって。話せる人に話すと、すっきりします。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "楽しみな予定をひとつ入れる週末に。それだけで、来週も頑張れそう。", "rev": "落ち込んだ週の終わりこそ、自分にやさしく。好きなものに触れて過ごしてね。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "週末はよく眠ることを優先して。いつもより長めに寝ても大丈夫。", "rev": "心配ごとが少し晴れる週末。気になっていたことを、ひとつ確認してみて。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "外で過ごすのにぴったりの週末。公園や外ごはんで、お日さまのパワーをもらおう。", "rev": "疲れていたら、家でまったりでOK。カーテンを開けるだけでも十分です。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "久しぶりの人に連絡してみる週末に。うれしい再会がありそう。", "rev": "今週の反省は週末に持ち込まないで。「よく頑張った」で締めくくろう。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "今週をやりきった自分に、ご褒美の週末を。いちばん楽しみなことをしてね。", "rev": "やり残しがあっても大丈夫。続きは来週の自分にまかせて、週末は休もう。"}]}, "②Yes/No": {"intro": "「〇〇さんの質問、Yes寄りかNo寄りか、1枚で見てみるね」", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "Yes。新しいことを始めるのにいい流れ。完璧じゃなくても、まずは小さく一歩。", "rev": "No。勢いだけで決めると、あとで「あれ？」となりやすいとき。予定やお金の面を確かめてからにしよう。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "Yes。必要なものはもうそろってる。今日できることからスタートして。", "rev": "No。準備や段取りがまだ足りないかも。やることを書き出して整えてから、もう一度。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "Yes。答えはもうあなたの中にある。ただし、焦らず静かに気持ちを確かめてから動いてね。", "rev": "No。気持ちが追いついてないか、情報が足りないかも。モヤモヤしたまま決めなくて大丈夫。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "Yes。あなたが心地よくいられる選択なら、ゆっくり実っていきそう。", "rev": "No。人のために無理してない？ 自分がすり減るなら、今は見送ってもいいよ。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "Yes。計画を立てて筋道を通せば、しっかり形になる。決めたらブレずに進めていいよ。", "rev": "No。思い通りにしようと力が入りすぎてるかも。まわりの意見も聞いてみて。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "Yes。信頼できる人に相談しながら進めれば、いい方向へ。", "rev": "No。「普通はこう」に引っぱられてるかも。本当に自分が望んでることか、確かめてみて。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "Yes。心がときめくほうを選んで大丈夫。「好き」の気持ちを信じて。", "rev": "No。迷いが大きいときは、今は決めなくていい。納得できる答えが出るまで、時間をおこう。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "Yes。前に進む力が強いとき。思い切って動けば、うまく転がりそう。", "rev": "No。気持ちが先走って空回りしやすいかも。スピードを落として、行き先を確かめて。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "Yes。焦らずじっくり向き合えばうまくいく。あなたのやさしさが味方になるよ。", "rev": "No。がまんで乗り切ろうとしてない？ 心が疲れてるときは、ひと休みしてから。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "Yes。ただし、ひとりでじっくり考えてから。まわりの声より、自分の本音を大事にして。", "rev": "No。ひとりで抱え込みすぎて、視野がせまくなってるかも。誰かに話してから決めよう。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "Yes。流れがきてる。タイミングに乗ってみて。思いがけないチャンスにつながりそう。", "rev": "No。今はタイミングが合ってないだけ。次の波を待つほうがうまくいくよ。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "Yes。筋が通っていれば、ちゃんと報われる。納得できるなら進めてOK。", "rev": "No。どこかでバランスが崩れてるかも。条件や気持ちを見直してみて。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "Yes。ただし、すぐには動かないかも。今は準備の時期で、結果はゆっくりついてくるよ。", "rev": "No。がんばっても報われにくい形かも。やり方そのものを見直してみて。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "Yes。ただし「今の形を終わらせて、次へ進む」のYes。区切りをつけると、新しい道が開けそう。こわい意味じゃないよ。", "rev": "No。変わる準備がまだできてないかも。急がず、ゆっくりで大丈夫。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "Yes。ほどほどのペースなら、うまく続きそう。頑張りすぎずにいこう。", "rev": "No。無理が重なってるかも。負担をひとつ減らしてから考えてみて。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "Yes。ただし、「やめたいのに離れられない」気持ちがからんでないか気をつけて。本当に必要か、一度考えてね。", "rev": "No。しばられてたことから離れるサイン。続けるより、手放す方向で考えてみて。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "Yes。ただし、予定外のことが起きやすいとき。計画は変わる前提で、柔軟に進めてね。", "rev": "No。モヤモヤの原因が見えるまで、今は動かないほうが安心。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "Yes。希望が見えてくる流れ。すぐに結果が出なくても、楽しみに待っていいよ。", "rev": "No。自信が落ちてるときは、判断も弱気になりがち。元気が戻ってからもう一度。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "Yes。ただし、まだ見えてないことがありそう。事実をひとつずつ確かめながら進めてね。", "rev": "No。今は答えを急がなくていい。モヤモヤが晴れてきたら、見え方が変わるよ。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "Yes。とても明るい流れ。素直に、自信を持って進んで大丈夫。", "rev": "No。方向は悪くないけど、今は元気が足りないかも。体と気持ちが戻ってからにしよう。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "Yes。もう一度チャンスがきそう。前にあきらめたことにも、いい知らせがあるかも。", "rev": "No。過去を気にしすぎてるかも。昔の自分じゃなく、今の気持ちで考え直してみて。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "Yes。ひとつの区切りとして、いい形でまとまりそう。ここまでの頑張りが実を結ぶよ。", "rev": "No。あと少しで仕上がりそう。今は焦らず、最後まで丁寧に。"}]}, "③お悩み": {"intro": "「〇〇さん、どんなことが気になってる？ひとことで大丈夫だよ」", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "新しく踏み出したい気持ちがあるみたい。完璧じゃなくていいから、小さく試してみて。", "rev": "気持ちが先に走って、ちょっと不安定かも。決める前に、ひと呼吸おこう。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "あなたには、もう動ける力がある。できることから、ひとつ手をつけてみて。", "rev": "やることが多すぎて、手が止まってるかも。今日はひとつだけに絞ろう。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "答えはもう、あなたの中にありそう。静かな時間に、自分の気持ちを聞いてみて。", "rev": "考えすぎて、ぐるぐるしてるかも。紙に書き出すと、少し整理できるよ。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "まわりを大事にしてきた人。今度は自分を満たす番だよ。", "rev": "お世話で疲れてないかな。手を抜くのも、立派な愛情だよ。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "しっかり段取りできる力がある。やることを書き出すと、気持ちも落ち着くよ。", "rev": "全部ひとりで背負ってるかも。任せられることは、任せていいよ。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "信頼できる人に相談すると、ヒントがもらえそう。ひとりで抱えないでね。", "rev": "「普通はこう」に縛られてるかも。あなたの家のやり方でいいんだよ。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "大切にしたい気持ちが、ちゃんとある。心が動くほうを選んで大丈夫。", "rev": "人に合わせすぎてるかも。あなたの気持ちも、同じくらい大事だよ。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "前に進む力が出てきてる。気になってたこと、ひとつ動かしてみて。", "rev": "走り続けて疲れてるかも。ブレーキを踏むのも、大事なことだよ。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "あなたのやさしさは、ちゃんと強さになってる。焦らなくていいよ。", "rev": "がまんが続いてるかも。弱音を吐いても大丈夫だよ。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "ひとりで考える時間が必要なとき。5分でいいから、自分だけの時間をとって。", "rev": "ひとりで抱えすぎてるかも。誰かに少しだけ話してみて。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "流れが変わり始めてる。ちょっとしたチャンスに、目を向けてみて。", "rev": "うまくいかないのは、タイミングの問題かも。あなたのせいじゃないよ。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "あなたの判断は、ちゃんと筋が通ってる。自信を持っていいよ。", "rev": "自分にばかり厳しくなってない？あなたにも、やさしくしてあげて。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "いまは動けない時期かも。止まってるようで、ちゃんと力をためてるよ。", "rev": "報われないがまんを続けてるかも。やめていいがまんも、あるよ。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "何かがひと区切りつくとき。終わりは、新しいことが入る場所になるよ。", "rev": "変わるのが怖い気持ちも、自然なこと。ゆっくりで大丈夫。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "ほどほどがいちばん。がんばるのも休むのも、ちょうどよくいこう。", "rev": "無理が重なってるかも。予定をひとつ減らすだけで、楽になるよ。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "やめたいのに離れられないもの、ないかな。気づくだけでも一歩だよ。", "rev": "しばられてたことから、少しずつ離れられそう。小さな一歩でいいよ。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "思いがけないことで、気持ちが揺れてるかも。崩れたところは、作り直せるよ。", "rev": "もやもやの正体が、見えてきそう。無理に取りつくろわなくていいよ。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "小さな希望が見えてきてる。楽しみをひとつ、予定に入れてみて。", "rev": "自信をなくしかけてるかも。今日できたことを、ひとつ数えてみて。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "先が見えなくて不安なとき。まだ起きてないことは、考えすぎなくていいよ。", "rev": "もやもやが、少しずつ晴れてきそう。わからなかったことが見えてくるよ。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "明るい流れがきてる。笑っていいし、楽しんでいいんだよ。", "rev": "元気が出ない日もあって大丈夫。お日さまにあたるだけでも十分。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "もう一度やり直せるチャンスがありそう。前にあきらめたこと、思い出してみて。", "rev": "「あのとき、こうしていれば」は手放していいよ。そのときのあなたは、精いっぱいだった。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "ひとつの区切りまで、ちゃんと来てる。ここまでの自分をほめてあげて。", "rev": "あと少しで形になりそう。8割できたら「完成」にしていいよ。"}]}, "相手の気持ち": {"intro": "「〇〇さんの気になってる人の、いまの気持ちを1枚で見てみるね」", "close": "「これはカードから見える傾向だよ。〇〇さんは、どうしたい？」", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "深く考えてなくて、自由な気持ちみたい。悪気はなさそうだよ。", "rev": "気持ちが定まってなくて、ふわふわしてるかも。責任から少し逃げたい気分もありそう。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "あなたに何かしたい、役に立ちたいという気持ちがありそう。", "rev": "口では言うけど、行動が追いついてないかも。どうしたらいいかわからない状態みたい。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "本音をあまり表に出さない人かも。静かに、ちゃんと考えてはいそう。", "rev": "気持ちを言葉にできなくて、もやもやしてるみたい。ちょっとぴりぴりしてるかも。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "あなたに安心感や、あたたかさを感じてるみたい。大事に思ってそうだよ。", "rev": "あなたに甘えすぎてるかも。してもらうのが当たり前になってそう。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "しっかりしなきゃ、守らなきゃという責任感がありそう。", "rev": "自分のやり方を通したい気持ちが強いかも。少し意地になってるみたい。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "まじめに、誠実に向き合おうとしてるみたい。「ちゃんとしたい」気持ち。", "rev": "「こうあるべき」にとらわれてるかも。世間体やまわりの目を気にしてそう。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "あなたとの時間を楽しいと感じてるみたい。気持ちは前向きだよ。", "rev": "気持ちが揺れて、迷ってるかも。どうしたいか、自分でもわかってなさそう。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "前向きに動こうとしてるみたい。やる気はありそうだよ。", "rev": "自分のことでいっぱいいっぱいかも。余裕がなくて、まわりが見えてないみたい。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "あなたのことを受け止めようとしてるみたい。やさしい気持ちがありそう。", "rev": "がまんしてることがあるかも。言いたいことを飲み込んでそう。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "ひとりの時間がほしい気持ちかも。あなたが嫌いというより、自分を整えたいみたい。", "rev": "心を閉ざしがちになってるかも。さみしさを感じてる可能性もありそう。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "気持ちがいい方向に動き始めてるみたい。関係が変わるきっかけがありそう。", "rev": "今はタイミングが合わなくて、すれ違いがちかも。気持ちがないわけじゃなさそう。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "公平に、冷静に見ようとしてるみたい。話せばわかってくれそう。", "rev": "「自分ばっかり」と不公平に感じてるかも。お互いの負担がずれてそう。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "どう動いたらいいか、様子を見てるみたい。あなたのためにがまんしてることもありそう。", "rev": "動けなくて、もどかしい気持ちかも。「報われない」と感じてそう。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "今までの関係を変えたい気持ちがあるかも。「このままじゃだめ」と思ってそう。", "rev": "変わりたいけど、踏み出せない気持ちみたい。昔のことを引きずってるかも。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "穏やかに、ちょうどいい距離でいたいみたい。バランスを大事にしてそう。", "rev": "気持ちに余裕がなくて、すれ違いがちかも。疲れがたまってそう。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "離れられない、こだわりのような気持ちがありそう。少し強すぎるかも。", "rev": "こだわりがゆるんできてるみたい。関係を見直そうとしてるかも。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "気持ちが大きく揺れてるみたい。何かにショックを受けてるかも。", "rev": "言いたいことをため込んでるかも。ぶつかるのを避けてそう。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "あなたに前向きな期待を持ってるみたい。これからを楽しみにしてそう。", "rev": "自信をなくしてるかも。「どうせ」と弱気になってそう。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "不安や迷いがあって、気持ちがはっきりしてないみたい。誤解があるかも。", "rev": "もやもやが晴れてきてるみたい。気持ちが少しずつまとまってきそう。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "あなたといると明るい気持ちになれるみたい。素直な好意がありそう。", "rev": "気持ちはあるけど、今は元気が足りないかも。表現が少なくなってそう。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "もう一度、関係をやり直したい気持ちがありそう。歩み寄りたいみたい。", "rev": "過去のことを気にしてるかも。うまく言い出せないみたい。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "今の関係に満足してるみたい。あなたとの時間を大事に思ってそう。", "rev": "あと少し、何かが足りないと感じてるかも。大きな不満ではなさそう。"}]}, "今必要な香りとカラー": {"intro": "「今のあなたに必要な香りとカラー、カードに聞いてみるね」", "close": "", "cards": [{"n": 0, "jp": "愚者", "en": "0 THE FOOL", "up": "香りはグレープフルーツ、カラーはレモンイエロー。軽やかに一歩踏み出したい日に。", "rev": "香りはサンダルウッド、カラーはベージュ。ふわふわした気持ちを、地に足をつけて落ち着かせて。"}, {"n": 1, "jp": "魔術師", "en": "I THE MAGICIAN", "up": "香りはペパーミント、カラーはレッド。やる気のスイッチを入れたいときに。", "rev": "香りはローズマリー、カラーはオリーブグリーン。ごちゃごちゃの頭を、すっきり整理したい日に。"}, {"n": 2, "jp": "女教皇", "en": "II THE HIGH PRIESTESS", "up": "香りはジャスミン、カラーはネイビー。静かな時間に、自分の本音を聞くお供に。", "rev": "香りはラベンダー、カラーはラベンダー。考えすぎた頭をゆるめて。"}, {"n": 3, "jp": "女帝", "en": "III THE EMPRESS", "up": "香りはローズ、カラーはコーラルピンク。自分をうんと甘やかしていい日。", "rev": "香りはカモミール、カラーはクリーム色。人のお世話で疲れた心を、やさしくいたわって。"}, {"n": 4, "jp": "皇帝", "en": "IV THE EMPEROR", "up": "香りはヒノキ、カラーはダークブラウン。どっしり構えて、段取りを整えたい日に。", "rev": "香りはベルガモット、カラーはスカイブルー。肩の力を抜いて、ゆるめることも大事。"}, {"n": 5, "jp": "教皇", "en": "V THE HIEROPHANT", "up": "香りはフランキンセンス（乳香）、カラーはホワイト。心を整えて、だれかに相談したいときに。", "rev": "香りはスイートオレンジ、カラーはオレンジ。「こうあるべき」を外して、自分らしく。"}, {"n": 6, "jp": "恋人", "en": "VI THE LOVERS", "up": "香りはイライランイラン、カラーはピンク。「好き」の気持ちを大事にしたい日に。", "rev": "香りはゼラニウム、カラーはミントグリーン。迷った気持ちのバランスをとりたいときに。"}, {"n": 7, "jp": "戦車", "en": "VII THE CHARIOT", "up": "香りはジンジャー、カラーはロイヤルブルー。前に進むパワーがほしい日に。", "rev": "香りはシダーウッド、カラーはグレー。スピードを落として、ひと呼吸。"}, {"n": 8, "jp": "力", "en": "VIII STRENGTH", "up": "香りはバニラ、カラーはハニーイエロー。やさしい強さを信じたい日に。", "rev": "香りはネロリ、カラーはピーチ。がまんをゆるめて、弱音もOKに。"}, {"n": 9, "jp": "隠者", "en": "IX THE HERMIT", "up": "香りはベチバー、カラーはモスグリーン。ひとりの時間を大事にしたい日に。", "rev": "香りはマンダリン、カラーはアプリコット。少し心を開いて、誰かと話したくなる香り。"}, {"n": 10, "jp": "運命の輪", "en": "X WHEEL of FORTUNE", "up": "香りはシナモン、カラーはゴールド。いい流れに乗りたい日に。", "rev": "香りはユーカリ、カラーはターコイズ。気分を入れ替えて、次の波を待とう。"}, {"n": 11, "jp": "正義", "en": "XI JUSTICE", "up": "香りはレモングラス、カラーはエメラルドグリーン。冷静に判断したいときに。", "rev": "香りはローズウッド、カラーはスモークピンク。自分にもやさしく、バランスを取り戻して。"}, {"n": 12, "jp": "吊るされた男", "en": "XII THE HANGED MAN", "up": "香りはクラリセージ、カラーはアクアブルー。焦らず、見方を変えてみる日に。", "rev": "香りはレモン、カラーはライムグリーン。もどかしさを、すっきり流して。"}, {"n": 13, "jp": "死神", "en": "XIII DEATH", "up": "香りはサイプレス、カラーはブラック。ひと区切りつけて、リセットしたい日に。", "rev": "香りはネロリ、カラーはマシュマロホワイト。変化への不安を、やわらかく包んで。"}, {"n": 14, "jp": "節制", "en": "XIV TEMPERANCE", "up": "香りはグリーンティー、カラーはペールブルー。ほどほどがちょうどいい日。", "rev": "香りはラベンダー、カラーはサーモンピンク。ペースを整えて、今夜は早めに休もう。"}, {"n": 15, "jp": "悪魔", "en": "XV THE DEVIL", "up": "香りはパチュリ、カラーはボルドー。ちょっとだけ自分を甘やかす日。でも、ほどほどにね。", "rev": "香りはレモン、カラーはホワイト。しばられてたものを手放して、軽くなろう。"}, {"n": 16, "jp": "塔", "en": "XVI THE TOWER", "up": "香りはフランキンセンス（乳香）、カラーはアイボリー。揺れた心を、静かに落ち着かせて。", "rev": "香りはペパーミント、カラーはアイスブルー。もやもやをすっきり吐き出して。"}, {"n": 17, "jp": "星", "en": "XVII THE STAR", "up": "香りはネロリ、カラーはシルバー。小さな希望を大切にしたい日に。", "rev": "香りはスイートオレンジ、カラーはサンセットオレンジ。少しずつ元気を取り戻して。"}, {"n": 18, "jp": "月", "en": "XVIII THE MOON", "up": "香りはラベンダー、カラーはミッドナイトブルー。不安な夜は、ゆっくり眠ることを優先して。", "rev": "香りはレモンバーム、カラーはパールホワイト。もやもやが晴れていく日に。"}, {"n": 19, "jp": "太陽", "en": "XIX THE SUN", "up": "香りはオレンジ、カラーはサンシャインイエロー。明るく笑って過ごしたい日に。", "rev": "香りはカモミール、カラーはクリームイエロー。元気がない日は、やさしい光で充分。"}, {"n": 20, "jp": "審判", "en": "XX JUDGEMENT", "up": "香りはユーカリ、カラーはコバルトブルー。もう一度やってみたい日に。", "rev": "香りはローズ、カラーはベビーピンク。過去の自分をゆるしてあげて。"}, {"n": 21, "jp": "世界", "en": "XXI THE WORLD", "up": "香りはイライランイラン、カラーはパープル。頑張った自分へのご褒美に。", "rev": "香りはグレープフルーツ、カラーはライトグリーン。あと少し、焦らず軽やかに。"}]}};
+const DETAIL = {"0": {"up": {"msg": "愚者は、まっさらな気持ちで一歩を踏み出すカード。地図がなくても、荷物が少なくても、「行ってみよう」と思えた気持ちそのものが宝物です。\n\n今のあなたは、新しいことを始めるのにぴったりのタイミング。完璧に準備ができてから…と思うと、いつまでも動けなくなっちゃうよね。小さくていいから、気になっていたことにひとつだけ手をつけてみて。\n\nうまくいかなくても大丈夫。愚者は「失敗しても笑って次へ行ける人」でもあります。あなたの身軽さが、思いがけない場所に連れていってくれるはずです。\n\n子どもが初めて歩いたときみたいに、ぐらぐらしながらでも進んだ一歩は、ちゃんと前に進んでいます。大人になると「ちゃんとしなきゃ」が増えるけど、今日はちょっとだけ、子どもの頃のわくわくを思い出してみて。\n\n愚者がくれるのは「正解を知らなくても、進んでいい」という許可です。ママになると、失敗しないように先回りして考えることが増えるよね。でも、たまには結果を気にせず動いてみる日があってもいいんです。", "act": "いつもと違う道を通って帰ってみる", "kw": ["はじまり", "自由", "好奇心"]}, "rev": {"msg": "逆位置の愚者は、「気持ちが先に走っているよ」というやさしいサイン。やりたい気持ちはとても大事。でも今は、少しだけ足元を見てあげるとちょうどいいみたい。\n\n予定を詰め込みすぎていないかな？ 勢いで決めたことが、あとで負担になっていないかな？ 一度ひと呼吸おいて、予定やお金、体力のことをさっと確認してみてね。\n\n止まるのは、あきらめることじゃありません。ちゃんと準備したあなたなら、次の一歩はもっと軽やかに踏み出せるよ。\n\n勢いのある自分も、立ち止まれる自分も、どちらもあなた。今日はスケジュール帳を開いて、「やらなくてもいいこと」をひとつ消してみてね。余白ができると、心にも風が通ります。\n\n「早く何とかしなきゃ」と焦る気持ちは、それだけ真剣な証拠。焦りに気づけた今日のあなたは、もう一歩うまく進めるはず。急がば回れ、くらいの気持ちでいこうね。", "act": "明日の予定をひとつ減らす", "kw": ["ひと呼吸", "準備", "足元を見る"]}}, "1": {"up": {"msg": "魔術師は、「必要なものはもう手元にそろっている」と教えてくれるカード。テーブルの上に道具が並んでいるように、あなたにはもう動き出せる力があります。\n\n今日は、頭の中にあるアイデアを形にするのにいい日。大きなことじゃなくていいんです。メモを1行書く、気になっていたお店を調べる、それだけでも立派なスタート。\n\n「私なんてまだまだ」と思っていたら、その言葉はいったん置いておいて。あなたが毎日こなしていることは、もう十分すごいこと。その手で、今日もちょっとだけ魔法をかけてみてね。\n\nあなたの「やってみようかな」は、ちゃんと形になる力を持っています。うまくできるかどうかより、手を動かしてみることが大事。始めた自分を、まずほめてあげてね。\n\n冷蔵庫の残りものでごはんを作ったり、子どもの機嫌をうまく切り替えたり。あなたが毎日やっている工夫は、立派な魔法です。その力を、今日は少しだけ自分のやりたいことにも使ってみてね。", "act": "気になっていたことを5分だけやってみる", "kw": ["スタート", "工夫", "可能性"]}, "rev": {"msg": "逆位置の魔術師は、「やりたいことが多すぎて、手が止まっていない？」というサイン。力がないわけじゃなくて、エネルギーがあちこちに散らばっている状態です。\n\nこんなときは、やることを紙に書き出して、今日やるのはひとつだけ、と決めてみて。全部を器用にこなさなくていいんです。\n\n準備がまだ足りないと感じるなら、それは「整えてから進もう」という合図。焦らず道具を並べ直せば、あなたの魔法はちゃんと戻ってくるよ。\n\n机の上や頭の中がごちゃっとしているときは、片づけから始めるのもおすすめ。ひとつ片づくと、不思議と次にやることが見えてきます。あなたの力は、ちゃんとそこにあるよ。\n\nあれもこれもと思う気持ちは、あなたがたくさんの可能性を持っているから。全部を一度にやらなくていいんです。今日はひとつだけ選んで、それができたら花丸をあげてね。", "act": "やることリストを書いて、ひとつだけ丸をつける", "kw": ["整理", "しぼる", "準備不足"]}}, "2": {"up": {"msg": "女教皇は、静かな知恵と直感のカード。にぎやかな声よりも、あなたの心の奥にある小さな声を大事にしてね、と伝えています。\n\n人の意見をたくさん聞いて迷っているなら、一度ぜんぶ置いて、お茶を一杯飲む時間をつくってみて。「なんとなくこっちかな」という感覚は、意外と当たっているものです。\n\n答えを急がなくて大丈夫。あなたはもう、自分に必要なことを知っています。静かな時間の中で、その答えがふっと浮かんでくるのを待ってみてね。\n\n忙しい毎日の中で、自分の声を聞く時間はなかなか取れないよね。だからこそ、寝る前の5分や、子どもがお昼寝している間の少しの時間を、あなたのために使ってみて。\n\nたくさんの情報があふれる毎日だからこそ、あなたの「なんとなく」を大切にしてみて。子どものちょっとした変化に気づけるように、あなた自身の小さな気持ちの変化にも、そっと気づいてあげてね。", "act": "寝る前に、今日の気持ちを一言だけメモする", "kw": ["直感", "静けさ", "内なる声"]}, "rev": {"msg": "逆位置の女教皇は、考えすぎて頭がいっぱいになっているサイン。いろんなことを感じ取れるあなただからこそ、少し疲れてしまっているのかもしれません。\n\nもやもやは、頭の中だけで回すと大きくなりがち。ノートやスマホのメモに、思っていることをそのまま書き出してみて。言葉にするだけで、意外とすっきりするものです。\n\n「わかってもらえない」と感じたときも、ひとりで抱えなくていいよ。少しずつ言葉にしていけば、ちゃんと伝わる人がいます。\n\n考えすぎてしまうのは、それだけ真剣に向き合っている証拠。答えが出ない日は、「今日は考えない日」と決めてしまうのもひとつの方法です。頭を休ませると、ふっと答えが降りてくることもあるよ。\n\nぐるぐる考える夜は、誰にでもあります。答えを出そうとしなくて大丈夫。気持ちを書き出すだけで、頭の中に少しずつ余白が生まれて、明日のあなたが楽になるよ。", "act": "スマホを置いて、温かい飲み物をゆっくり飲む", "kw": ["考えすぎ", "言葉にする", "気持ちの整理"]}}, "3": {"up": {"msg": "女帝は、豊かさとやさしさのカード。あなたのまわりに、あたたかいものが育っていく流れが来ています。\n\nそして女帝が一番伝えたいのは、「あなた自身も満たされていいんだよ」ということ。いつも家族やまわりを優先しているあなたへ、今日はおいしいものを食べたり、好きな香りに包まれたりする時間をつくってみて。\n\nあなたが満たされると、その笑顔がまわりにも広がっていきます。自分を甘やかすことは、わがままじゃなくて大切なお手入れ。今日はたっぷり、自分にやさしくしてね。\n\n自分を大切にすると、まわりにもやさしくなれる。それは決して遠回りじゃありません。今日のあなたが心地よくいられることが、家族やまわりの人にとってもいちばんうれしいことなんです。\n\n誰かを満たすためには、まず自分のコップを満たすことが大切。あなたのコップが空っぽのままだと、やさしさもだんだん出にくくなってしまいます。今日はあなたの番だよ。", "act": "好きなおやつを、ひとりでゆっくり味わう", "kw": ["豊かさ", "やさしさ", "自分を満たす"]}, "rev": {"msg": "逆位置の女帝は、「人のお世話で、自分の分が残っていないかも」というサイン。たくさんの愛情を注いできたあなただからこそ、今は少し空っぽになっているのかもしれません。\n\n手を抜くことは、愛情が足りないことじゃありません。ごはんがお惣菜の日があっても、部屋が少し散らかっていても大丈夫。\n\n今日は「自分の分」を確保する日にしてみて。温かい飲み物をゆっくり飲むだけでもOK。あなたが満たされたら、また自然とやさしさがあふれてくるよ。\n\n「ちゃんとしたお母さん」でいようとしなくて大丈夫。手を抜いた日も、子どもはあなたのことが大好きです。今日は、誰かに甘えることも自分に許してあげてね。\n\nたくさん与えてきたあなたは、もう十分がんばっています。今日は「してもらう」側にまわってもいい日。誰かに甘えることは、相手にとってもうれしいことかもしれないよ。", "act": "家事をひとつ、お休みにする", "kw": ["お疲れ", "甘えていい", "休む"]}}, "4": {"up": {"msg": "皇帝は、しっかりとした土台と、前に進む力のカード。段取りを決めて、ひとつずつ形にしていけるときです。\n\n毎日の家事や育児、仕事を回しているのは、ちゃんとあなたの力。やることを書き出して順番を決めると、気持ちまでスッと落ち着くはずです。\n\n「決めたらブレずに進んでいい」と皇帝は背中を押してくれています。あなたが積み上げてきたものは、ちゃんと形になっているよ。自信を持って、今日の一歩を進めてね。\n\n決めて動けるあなたは、まわりにとってとても頼もしい存在。でも、ときどきは自分もほめてあげてね。「今日もよく回したね」って。積み重ねてきた毎日が、あなたの自信の土台になっています。\n\n毎日の生活を回していくのは、本当にすごいこと。誰もほめてくれなくても、あなたがやってきたことは確かに家族を支えています。今日はその土台に、ちょっとだけ自信を持ってね。", "act": "明日やることを3つだけ書き出しておく", "kw": ["安定", "段取り", "責任感"]}, "rev": {"msg": "逆位置の皇帝は、「全部ひとりで背負っていない？」というサイン。責任感が強いあなたは、ついがんばりすぎてしまうのかもしれません。\n\n思い通りにしようと力が入りすぎると、肩も心もガチガチになっちゃう。任せられることは任せて、少しくらい崩れても大丈夫、と自分に言ってあげてね。\n\nゆるめることは、負けることじゃありません。力を抜いたほうが、物事がうまく回り出すこともあるよ。今日は肩をぐるっと回して、ひと休みしよう。\n\nしっかり者のあなたほど、「助けて」が言いにくいもの。でも、頼ってもらえるとうれしい人も、ちゃんといます。少しずつ、まわりに任せる練習をしてみてね。\n\n「ちゃんとしなきゃ」が強くなると、自分にも人にも厳しくなりがち。今日は「まあいっか」を口ぐせにしてみて。ゆるめた分だけ、心にやさしさが戻ってくるよ。", "act": "誰かにひとつ、お願いごとをしてみる", "kw": ["力を抜く", "任せる", "柔軟さ"]}}, "5": {"up": {"msg": "教皇は、信頼とつながりのカード。困ったときは、ひとりで抱えずに誰かを頼っていいんだよ、と伝えています。\n\n経験のある人や、信頼できる人のひとことが、今のあなたのヒントになりそう。話を聞いてもらうだけでも、心はずいぶん軽くなるものです。\n\nそしてあなた自身も、誰かにとっての「話せる人」なのかもしれません。あなたの誠実さとやさしさは、ちゃんとまわりに伝わっています。つながりを大切にした分だけ、あたたかさが返ってくるよ。\n\nひとりでがんばることも大事だけど、誰かと分け合うともっと軽くなります。あなたの話を聞いてくれる人、あなたが話を聞いてあげたい人。そんなつながりを、今日は少し思い出してみてね。\n\nひとりで抱えていることがあるなら、それは誰かに話していい合図です。話すことで考えが整理されて、自分でも気づかなかった答えが見つかることもあります。", "act": "信頼できる人に、ひとことメッセージを送る", "kw": ["信頼", "相談", "つながり"]}, "rev": {"msg": "逆位置の教皇は、「普通はこう」「こうあるべき」にしばられていないかな？というサイン。まわりの声やルールが気になって、苦しくなっていませんか。\n\n家族の形も、子育てのやり方も、本当は家ごとにちがっていいんです。あなたの家にはあなたの家のやり方があって、それで十分。\n\n今日は「私はどうしたい？」と、自分に聞いてみてね。自分の頭で考えられるあなたは、ちゃんと自分らしい答えを見つけられるよ。\n\n「みんなこうしてるから」より、「私はこうしたい」を大切にしていい日。あなたの家族にとっていちばんいい形は、あなたがいちばん知っています。\n\nまわりと比べて落ち込みそうになったら、「よそはよそ、うちはうち」を思い出して。あなたが笑顔でいられるやり方が、あなたの家にとってのいちばんの正解です。", "act": "「普通は」と思ったことを、ひとつだけ手放してみる", "kw": ["思い込み", "自分らしさ", "こだわらない"]}}, "6": {"up": {"msg": "恋人は、心がときめく選択と、あたたかいつながりのカード。「好き」「楽しい」という気持ちを信じていいときです。\n\n迷ったときは、正しいかどうかより、心が動くほうを選んでみて。好きなものに触れる時間や、大切な人と笑い合う時間が、今のあなたを元気にしてくれます。\n\nあなたと一緒にいて楽しいと思っている人は、きっといます。あなたらしい笑顔でいることが、いちばんの魅力。今日はちょっとだけ、自分の「好き」を大事にしてね。\n\nときめく気持ちは、毎日の元気のもと。大きなことじゃなくても、好きな音楽を聴いたり、お気に入りのマグを使ったりするだけで、心はちゃんと満たされます。\n\n心が動くことを選ぶと、毎日がちょっとだけ色づきます。ママになってから後回しにしてきた「好き」はありませんか？ 小さくてもいいから、それをもう一度手に取ってみてね。", "act": "好きな音楽を1曲、ちゃんと聴く", "kw": ["ときめき", "選択", "調和"]}, "rev": {"msg": "逆位置の恋人は、迷いや気持ちの揺れを表すカード。どちらも大切にしたいからこそ、決められないのかもしれません。\n\nそれは、あなたがやさしい証拠。無理に今すぐ答えを出さなくても大丈夫です。人に合わせすぎていたら、一度「私の気持ちはどう？」と立ち止まってみてね。\n\n迷っている時間も、ちゃんと意味のある時間。あなたが納得できる答えは、焦らなくてもそのうち見えてくるよ。\n\n迷うのは、どちらも大切だから。そんな自分を責めなくて大丈夫です。今日は決めることをお休みして、自分の気持ちをゆっくり眺める時間にしてね。\n\n人の気持ちを大切にできるあなただからこそ、迷うんです。でも、あなたの気持ちも同じくらい大切。決めるときは、「私はどうしたい？」をいちばん最初に聞いてあげてね。", "act": "迷っていることを、紙に書いて並べてみる", "kw": ["迷い", "揺れる心", "自分の気持ち"]}}, "7": {"up": {"msg": "戦車は、前に進む力と勢いのカード。迷っていたことも、思い切って動き出せばうまく転がっていきそうです。\n\n今のあなたには、やりきる力があります。気づいたら前に進んでいる、そんな自分をちょっと誇りに思っていいんだよ。\n\n小さなことでいいので、ずっと気になっていたことをひとつ動かしてみて。動いた分だけ、景色が変わっていきます。あなたの行動力が、新しい流れを連れてきてくれるはず。\n\n動いてみると、思っていたより簡単だった、なんてこともよくあります。あなたが一歩踏み出すと、まわりの空気も変わっていきます。今日は少しだけ、勇気を出してみてね。\n\n動き出すまでがいちばん大変で、動き出してしまえば意外と進むもの。今日のあなたには、そのエンジンがかかっています。小さな成功を積み重ねて、自分を信じていこうね。", "act": "後回しにしていた連絡をひとつ済ませる", "kw": ["前進", "勝利", "行動力"]}, "rev": {"msg": "逆位置の戦車は、「気持ちが先走って、空回りしていない？」というサイン。走り続けてきた心が、少し疲れているのかもしれません。\n\nブレーキを踏むのも、立派な運転のうち。スピードを落として、行き先をもう一度確かめてみてね。\n\n止まったら負け、なんてことはありません。ひと息ついて体勢を整えたあなたなら、また力強く走り出せるよ。今日はアクセルより、休憩を優先してね。\n\n急いでいるときほど、深呼吸。ゆっくり進んでも、ちゃんと目的地には着きます。あなたのペースで大丈夫だよ。\n\nがんばっても進まない日は、道が間違っているんじゃなくて、休憩が必要なだけかもしれません。燃料を補給したら、また走り出せます。今日はひと休みを予定に入れてね。", "act": "5分だけ、何もしない時間をつくる", "kw": ["空回り", "ペースダウン", "立て直し"]}}, "8": {"up": {"msg": "力は、やさしさが本当の強さになることを教えてくれるカード。ライオンをなでる女性のように、あなたのやわらかさが物事を動かしていきます。\n\n焦らなくて大丈夫。じっくり向き合えば、時間はかかってもちゃんと形になっていきます。イライラしそうなときも、深呼吸ひとつで乗り越えられる力があなたにはあります。\n\n強くいなきゃ、と思わなくていいんです。やさしいままのあなたで、もう十分強い。今日もそのままのあなたでいてね。\n\n子どもと向き合う毎日は、まさに「力」のカードそのもの。怒りたくなる場面で踏みとどまれた日も、思わず怒っちゃった日も、あなたは毎日ちゃんと向き合っています。\n\n本当の強さは、大きな声を出すことじゃなくて、やさしさを手放さないこと。あなたが毎日やっていることは、まさにそれです。今日も、そのままのあなたで大丈夫だよ。", "act": "今日がんばった自分に「よくやった」と言う", "kw": ["やさしい強さ", "忍耐", "受け止める"]}, "rev": {"msg": "逆位置の力は、「がまんが続いて、心が疲れていない？」というサイン。ずっとがんばってきたあなたの心が、少し悲鳴をあげているのかもしれません。\n\nイライラするのは、それだけがんばってきた証拠。弱音を吐いても、泣いても大丈夫です。\n\n今日は自分をいたわる日にしてね。お風呂にゆっくりつかったり、誰かに「疲れた」と言ってみたり。強さは、休んだあとにちゃんと戻ってくるよ。\n\nがまんは、ためすぎると体にも出てきます。今日は、自分の気持ちを外に出してあげる日にしてね。泣ける映画を観るのも、思いきり寝るのもアリです。\n\n強くいなきゃと思うほど、心は固くなってしまいます。弱いところを見せられる人は、実はとても強い人。今日は「疲れた」と言える自分を、ほめてあげてね。", "act": "ゆっくりお風呂につかる", "kw": ["がまんしすぎ", "弱音OK", "自分をいたわる"]}}, "9": {"up": {"msg": "隠者は、ひとりで自分を見つめる時間のカード。ランプの灯りのように、静かな時間があなたの心を照らしてくれます。\n\nまわりの声より、自分の本音に耳をすませてみて。5分だけでもいいから、スマホを置いて、自分だけの時間をつくってみてね。\n\nひとりの時間は、さみしい時間じゃなくて、あなたを整える大切な時間。そこで見つけた答えは、きっとあなたらしい道を照らしてくれるはずです。\n\nにぎやかな毎日の中で、ひとりになれる時間は本当に貴重。トイレの中でも、夜の台所でも、あなたがほっとできる場所を大事にしてね。そこで見つけたことが、明日のあなたを支えてくれます。\n\nひとりの時間は、わがままじゃありません。自分を整える大切なメンテナンスです。誰にも邪魔されない時間を少しでもつくれたら、それだけで心のバッテリーが回復していきます。", "act": "5分だけ、ひとりで静かに過ごす", "kw": ["ひとり時間", "内省", "自分の本音"]}, "rev": {"msg": "逆位置の隠者は、「ひとりで抱え込みすぎていない？」というサイン。がんばり屋のあなたは、誰にも頼れないと思い込んでいるのかもしれません。\n\n声をかければ、手を貸してくれる人はいます。全部を話さなくても、「ちょっと疲れちゃって」とひとこと言うだけでいいんです。\n\n心の扉を少しだけ開けてみて。あなたのまじめさや誠実さに気づいて、支えたいと思っている人が、きっと近くにいるよ。\n\nひとりで考えすぎると、どうしても視野がせまくなりがち。誰かの何気ないひとことで、ふっと楽になることもあります。話しやすい人に、今日はちょっと声をかけてみて。\n\n「迷惑をかけたくない」と思うやさしいあなたへ。頼られるとうれしい人も、たくさんいます。まずは小さなことからでいいので、誰かに手を借りてみてね。", "act": "「最近どう？」と誰かに連絡してみる", "kw": ["孤独", "頼っていい", "心を開く"]}}, "10": {"up": {"msg": "運命の輪は、流れが変わり始めるカード。止まっていたことが、少しずつ動き出すタイミングが来ています。\n\nちょっとしたラッキーや、思いがけない誘いにアンテナを立ててみて。「乗ってみようかな」と思えたら、その流れに身をまかせてみるのもいいよ。\n\n状況が変わっても、これまでなんとかやってきたのがあなたです。その経験が、新しい流れの中でもちゃんと力になってくれます。いい風が吹いてきているよ。\n\nいい流れは、気づいた人のところにやってきます。いつもなら断っていたお誘いや、なんとなく気になった場所。今日は「乗ってみる」を選んでみてね。\n\n人生には、ふっと追い風が吹く瞬間があります。今はまさにそのとき。いつもより少しだけ、気になることに手を伸ばしてみて。思いがけないうれしいことにつながりそうです。", "act": "気になったお誘いに「いいね」と答えてみる", "kw": ["チャンス", "変化", "タイミング"]}, "rev": {"msg": "逆位置の運命の輪は、「今はタイミングが合っていないだけ」というサイン。思い通りにいかないことが続くと、落ち込んじゃうよね。\n\nでもそれは、あなたのせいじゃありません。流れには波があって、今は次の波を待つ時期なんです。\n\n無理に押すより、今日は省エネでいこう。浮き沈みを知っているあなただからこそ、人の痛みもわかる。次の波が来たとき、その経験がちゃんと活きるよ。\n\n流れが悪いときは、無理に動かず休むのも正解。種をまいて、芽が出るのを待つような時期です。今は焦らず、次のチャンスに備えて体力をためておこう。\n\nうまくいかないときは、自分を責めるより「今はそういう時期」と受け止めてみて。季節が巡るように、流れもまた変わっていきます。今はゆっくり、自分を休ませてあげてね。", "act": "今日は早めに寝る", "kw": ["待つとき", "流れに任せる", "焦らない"]}}, "11": {"up": {"msg": "正義は、バランスと公平さのカード。冷静に物事を見て、筋の通った判断ができるときです。\n\nがんばることと休むこと、人のためと自分のため。今日は、そのバランスを少し見直してみて。半分ずつくらいが、ちょうどいいのかもしれません。\n\nあなたの判断は、ちゃんと信頼されています。納得できることなら、自信を持って進んでいいよ。まっすぐなあなたの気持ちは、きっといい形で返ってきます。\n\nバランスがとれると、心にも余裕が生まれます。今日はがんばりと休みを、ちょうど半分ずつにしてみて。どちらも同じくらい大切なことだよ。\n\nあなたの冷静さとまっすぐさは、まわりの人を安心させています。迷ったときは、自分にとっても相手にとっても無理がないかどうか、それを基準にすると答えが見えてきます。", "act": "やることと休むことを、半分ずつ予定に入れる", "kw": ["バランス", "公平", "正しい判断"]}, "rev": {"msg": "逆位置の正義は、「自分にばかり厳しくなっていない？」というサイン。人には公平なあなたなのに、自分のことは責めてしまっているのかもしれません。\n\nどこかでバランスが崩れていたら、それはあなたががんばりすぎている証拠。条件や役割分担を、一度見直してみてもいいんだよ。\n\n今日は「私、よくやってる」と声に出してみて。あなたにも、ほかの人と同じくらいやさしくしていいんです。\n\n家族の中で、あなたばかりが負担を抱えていないかな。話し合うのは勇気がいるけど、あなたが楽になることは、家族みんなのためにもなります。\n\n人にはやさしくできるのに、自分にはつい厳しくしてしまう。そんなあなたへ。今日は、あなた自身にも「おつかれさま」と言ってあげて。あなたも大切にされていい人だよ。", "act": "役割分担について、ひとつだけ話してみる", "kw": ["自分にもやさしく", "見直し", "偏り"]}}, "12": {"up": {"msg": "吊るされた男は、立ち止まって見方を変えるカード。逆さまの景色から、新しい発見が生まれることを教えてくれます。\n\n今は動けない、結果が出ない、と感じているかもしれません。でもそれは、止まっているようで、ちゃんと準備が進んでいる時期です。\n\n焦らなくて大丈夫。いつもと違う角度から物事を眺めてみると、「そういうことか」と気持ちが楽になる瞬間がきっと来ます。今の時間は、あなたが次に進むための大切な助走だよ。\n\n待つ時間は、何もしていない時間じゃありません。見えないところで、根っこがしっかり伸びている時間です。今は自分を責めずに、ゆっくり力をためていてね。\n\n思い通りに進まないときこそ、新しい気づきのチャンス。「こうじゃなきゃ」をいったんゆるめると、意外なところに道が見つかるものです。今は焦らず、景色を楽しむくらいでいいよ。", "act": "いつもと逆の順番で、何かひとつやってみる", "kw": ["見方を変える", "待つ", "準備期間"]}, "rev": {"msg": "逆位置の吊るされた男は、「報われないがまんを続けていない？」というサイン。一生懸命なあなたは、つらくてもがんばり続けてしまうのかもしれません。\n\nやめていいがまんも、あるんです。やり方そのものを見直してみたら、もっと楽な道が見つかるかもしれません。\n\n今日は、手を抜けるところをひとつ探してみてね。粘り強いあなただからこそ、力の使いどころを選んでいいんだよ。\n\nがんばり方を変えるのは、逃げじゃありません。もっと楽にできる方法を探すのは、とても賢いこと。あなたの大切な力を、無理に使い切らないでね。\n\nがんばりが空回りしていると感じたら、方向を変えるサイン。続けることだけが正解じゃありません。あなたの時間と力を、もっと大切にできる方法を選んでいいんだよ。", "act": "やめてもいいことを、ひとつ決める", "kw": ["報われなさ", "やめていい", "やり方を変える"]}}, "13": {"up": {"msg": "死神は、こわいカードではなく「ひと区切り」と「再出発」のカード。何かが終わることで、新しいものが入ってくるスペースが生まれます。\n\nもう役目を終えた習慣や、持ち物、考え方はありませんか？ 手放すと、心がふっと軽くなるはずです。\n\n終わりは、悲しいだけのものじゃありません。つらい時期を越えてきたあなたなら、何度でも生まれ変われます。区切りのあとには、ちゃんと新しい朝が来るよ。\n\n区切りをつけるのは、少しさみしいもの。でも、空いた場所には必ず新しいものが入ってきます。今日はひとつ、手放すものを選んでみてね。心も部屋も、すっきりするはずです。\n\n季節が冬から春に変わるように、終わりは次の始まりにつながっています。手放したあとの空っぽの場所は、新しいうれしいことが入ってくるためのスペース。安心して区切りをつけてね。", "act": "いらないものを、ひとつ処分する", "kw": ["区切り", "再出発", "手放す"]}, "rev": {"msg": "逆位置の死神は、「変わりたいけど、まだこわい」という気持ちを表すカード。その気持ちは、とても自然なものです。\n\n大事なものを大事にし続けられるのは、あなたの愛情が深いから。無理に急いで手放さなくても大丈夫です。\n\n変わるのは、ゆっくりでいいんです。今日はいつも通りのことをして、安心して過ごしてね。準備ができたら、自然と一歩が踏み出せるよ。\n\n変化が続いて疲れているなら、今日はいつも通りの安心できることをしてね。いつものごはん、いつもの道。変わらないものが、あなたを支えてくれます。\n\n変わることがこわいのは、今の毎日を大切にしてきたから。無理に変わらなくて大丈夫です。あなたのペースで、少しずつ準備していけばいいんだよ。", "act": "いつものお気に入りで、ほっとする時間をつくる", "kw": ["変化への不安", "ゆっくりでいい", "安心"]}}, "14": {"up": {"msg": "節制は、ほどほどとバランスのカード。がんばるのも休むのも、ちょうどいい加減がいちばん、と伝えています。\n\n全部100点を目指さなくて大丈夫。60点で回していけば、それで十分です。温かい飲み物でほっとひと息つくような、やさしいペースを大事にしてね。\n\nいろんな役割をこなしているあなたは、人と人をつなぐバランス感覚の持ち主。その力で、自分の毎日もちょうどよく整えていけるよ。\n\nちょうどいい加減を知っているあなたは、とても上手に毎日を回しています。完璧じゃなくても、続けられることがいちばん大事。今日もほどほどにいきましょう。\n\n頑張りすぎず、休みすぎず。そのちょうどいい加減を見つけるのは、実はとても上手な生き方です。今日のあなたが、無理なく笑っていられるペースを大事にしてね。", "act": "白湯や温かいお茶を、ゆっくり飲む", "kw": ["ほどほど", "調和", "やさしいペース"]}, "rev": {"msg": "逆位置の節制は、「ペースが乱れて、無理が重なっていない？」というサイン。気づかないうちに、予定や負担が増えすぎているのかもしれません。\n\n予定をひとつ減らすだけでも、だいぶ楽になります。寝る時間やごはんなど、どれかひとつだけ整えてみてね。\n\n頑張りすぎた自分を責めなくて大丈夫。今日は「ほどほど」に戻る日。ペースが整えば、また心にも余裕が戻ってくるよ。\n\n無理が重なっているときは、まず体から整えてあげて。よく眠ること、温かいものを食べること。それだけで、心のバランスも戻ってきます。\n\n気づかないうちに、いろんなことを抱えすぎていたのかも。全部をきちんとしなくても、生活はちゃんと回ります。今日はひとつ手放して、心に余白をつくろう。", "act": "今夜はいつもより30分早く寝る", "kw": ["無理のしすぎ", "リズムを整える", "休息"]}}, "15": {"up": {"msg": "悪魔は、「ついやめられないもの」に気づかせてくれるカード。スマホ、夜ふかし、甘いもの…あなたにも思い当たるもの、ありませんか？\n\n責めるためのカードじゃありません。気づくことができたら、それだけでもう一歩前進です。\n\n好きなものにまっすぐなのは、あなたの魅力でもあります。ほどほどに楽しみながら、本当に必要なものかどうか、ちょっとだけ考えてみてね。あなたには選ぶ力があるよ。\n\n好きなものを楽しむのは、悪いことじゃありません。ただ、それに振り回されていると感じたら、少しだけ距離をとってみて。選べる自分でいられることが、本当の自由だよ。\n\nついつい続けてしまうことは、あなたの心が何かを求めているサインかもしれません。疲れているのか、さみしいのか。その気持ちに気づいてあげることが、いちばんの第一歩です。", "act": "スマホを見ない時間を30分つくる", "kw": ["気づき", "誘惑", "執着"]}, "rev": {"msg": "逆位置の悪魔は、しばられていたものから離れられるサイン。ずっと気になっていたことから、少しずつ自由になれそうです。\n\n手放したかった習慣や関係があるなら、今がそのタイミングかもしれません。大きく変えなくても、小さな一歩で十分です。\n\n自分のクセに気づけるあなたは、変われる力を持っています。軽くなった心で、もっとあなたらしい毎日を選んでいけるよ。\n\n手放すと決めたら、思ったより軽くなるもの。最初の一歩は小さくて大丈夫です。あなたが自分で選んだ道なら、きっといい方向に進んでいけます。\n\nずっと重たかったものから、少しずつ離れられるとき。小さな一歩でも、踏み出した自分をたくさんほめてあげてね。軽くなった心で、新しい毎日を楽しんでいこう。", "act": "ずっと気になっていた習慣を、今日だけお休みする", "kw": ["解放", "手放す", "軽くなる"]}}, "16": {"up": {"msg": "塔は、思いがけない変化のカード。予定外のことが起きて、気持ちが揺れているかもしれません。\n\nでも、崩れたところは作り直せます。「こうなるはずだった」を手放して、柔軟に進めば大丈夫。むしろ、見直しのチャンスでもあるんです。\n\nピンチのとき、これまでも立て直してきたのがあなたです。ハプニングも、あとで笑い話になる日がきっと来ます。今日は無理せず、深呼吸からはじめてね。\n\n予定通りにいかない日は、自分を責めなくて大丈夫。崩れたところは、またゆっくり積み直せばいいんです。今日は、できたことだけ数えてみてね。\n\n思いがけないことが起きると、心がびっくりしてしまうよね。そんなときは、まず深呼吸。全部を一度に元に戻そうとしなくて大丈夫。できるところから、ひとつずつ積み直していこう。", "act": "モヤモヤを紙に書き出して、ぎゅっと丸めて捨てる", "kw": ["突然の変化", "見直し", "立て直し"]}, "rev": {"msg": "逆位置の塔は、もやもやの原因が見えてくるサイン。ずっとため込んできた気持ちに、気づけるときかもしれません。\n\n無理に取りつくろわなくて大丈夫です。崩してもいいところは、崩していいんです。誰かに話したり、紙に書いたりして、心の大掃除をしてみてね。\n\n本音を出せるあなたの正直さは、まわりにとっても救いになっています。すっきりしたら、また新しく積み上げていけるよ。\n\nため込んでいた気持ちを出すのは、勇気がいること。でも出してしまえば、心はずっと軽くなります。話せる人がいなければ、ノートに書くだけでも十分です。\n\nため込んでいたものを出すのは、少し勇気がいること。でも、それができたあとは驚くほど心が軽くなります。あなたの本音は、あなた自身を守る大切な声だよ。", "act": "思っていることを、誰かに少しだけ話してみる", "kw": ["本音", "心の大掃除", "すっきり"]}}, "17": {"up": {"msg": "星は、希望のカード。暗い夜空にも、ちゃんと光る星があるように、あなたの毎日にも小さな希望が見えてきています。\n\nすぐに結果が出なくても大丈夫。楽しみな予定をひとつ入れるだけで、明日がちょっと待ち遠しくなるはずです。\n\nあなたの何気ないひとことが、誰かの光になっていることもあります。あなた自身も、まわりを照らす星のような存在。今日はその光を、自分にも向けてあげてね。\n\n小さな希望は、毎日をやさしく照らしてくれます。楽しみがひとつあるだけで、がんばれる日もあるよね。あなたの明日が、少しでも楽しみになりますように。\n\n大きな夢じゃなくても、「こうなったらいいな」と思える小さな願いを大切にしてね。その願いが、毎日を少しずつ明るくしてくれます。あなたの未来は、ちゃんと光っているよ。", "act": "楽しみな予定を、ひとつカレンダーに書き込む", "kw": ["希望", "癒やし", "願い"]}, "rev": {"msg": "逆位置の星は、少し自信をなくしかけているサイン。がんばっているのに、自分の光が見えなくなっているのかもしれません。\n\n人と比べなくて大丈夫。今日できたことを、ひとつだけ数えてみて。「朝ごはんを作った」「子どもを送り出した」それだけで、十分すごいことです。\n\n人からほめられたことを思い出してみてね。あなたには、自分では気づいていない輝きがちゃんとあるよ。\n\n自信がなくなる日は、誰にでもあります。そんな日は、無理に前を向かなくて大丈夫。ゆっくり休んで、小さな「できた」を集めていけば、光はまた戻ってきます。\n\n自信がない日は、誰にでもあるもの。そんなときは大きなことを目指さず、小さな「できた」を集めてみて。ひとつひとつが、あなたの光をまた灯してくれます。", "act": "今日できたことを、3つ書き出す", "kw": ["自信を取り戻す", "比べない", "小さなできた"]}}, "18": {"up": {"msg": "月は、不安や迷いの中にいることを表すカード。先が見えなくて、なんとなく心がざわざわしているかもしれません。\n\nでもそれは、あなたが繊細にいろいろなことを感じ取れている証拠。まだ起きていないことは、考えすぎなくて大丈夫です。\n\n今日は、今日のことだけ考えよう。そして夜は、ゆっくり眠ることを優先してね。朝になれば、見え方がきっと少し変わっています。\n\n不安な夜は、ひとりで抱えなくていいんです。眠れないときは、温かい飲み物を飲んだり、好きな音楽を流したりして、自分を安心させてあげてね。朝はちゃんと来ます。\n\n先のことが見えないと、不安になるのは自然なこと。でも、あなたは今日までちゃんとやってこられました。今は目の前の今日だけを大切にして、夜はぐっすり眠ってね。", "act": "今夜は部屋を少し暗くして、早めに休む", "kw": ["不安", "揺らぎ", "感受性"]}, "rev": {"msg": "逆位置の月は、もやもやが少しずつ晴れていくサイン。見えなかったことが、だんだんはっきりしてくるときです。\n\n不安だったことの正体がわかると、心はぐっと軽くなります。気になっていたことを、ひとつだけ確認してみてね。\n\n不安を知っているあなただからこそ、人の不安にも寄り添えます。霧が晴れたその先で、あなたらしい答えが見つかるよ。\n\nもやもやが晴れてくると、見える景色が変わってきます。わからなかったことがわかると、不思議と力がわいてくるもの。その感覚を大事にしてね。\n\nモヤモヤしていたことが、少しずつ形になって見えてくるとき。わかってくると、不安は自然と小さくなっていきます。あなたの直感を、もう少し信じてみてね。", "act": "気になっていたことを、ひとつ確かめてみる", "kw": ["霧が晴れる", "安心", "はっきりする"]}}, "19": {"up": {"msg": "太陽は、明るさと喜びのカード。あなたのまわりに、あたたかい光が降りそそいでいます。\n\n笑っていいし、楽しんでいい。素直な気持ちで、自信を持って進んで大丈夫です。少しでもお日さまにあたると、気持ちまで明るくなるはず。\n\nあなたが笑うと、家の空気がふっと明るくなります。その笑顔は、まわりの人にとっても元気のもと。今日はたくさん、楽しいことを見つけてね。\n\n明るい日は、思いきり楽しんでいい日。子どもと一緒に笑ったり、外の空気を吸ったり。あなたの笑顔は、まわりの人をあたたかくしてくれます。\n\n今日は、楽しいことに素直になっていい日。子どもと一緒に笑ったり、好きなものを食べたり。あなたが楽しそうにしていることが、まわりの人にとっても何よりの元気になります。", "act": "ベランダや外に出て、お日さまにあたる", "kw": ["喜び", "成功", "明るさ"]}, "rev": {"msg": "逆位置の太陽は、「元気が出ない日があってもいいよ」というサイン。方向は悪くないけれど、今はちょっとエネルギーが足りないのかもしれません。\n\n無理に明るくふるまわなくて大丈夫。テンション低めの日も、ちゃんと必要な日です。カーテンを開けて光を入れるだけでも十分。\n\n本当は無邪気で、楽しむのが上手なあなた。体と気持ちが元気を取り戻したら、また自然と笑顔があふれてくるよ。\n\n元気のない日は、がんばらない日にしていいんです。太陽はちゃんと、またのぼってきます。今日はゆっくり、自分を休ませてあげてね。\n\n元気が出ない日は、無理に笑わなくて大丈夫。お日さまだって、雲に隠れる日があります。休んでいる間にも、あなたの中の光はちゃんと消えずに残っているよ。", "act": "カーテンを開けて、光を部屋に入れる", "kw": ["エネルギー不足", "休んでOK", "ゆっくり"]}}, "20": {"up": {"msg": "審判は、もう一度チャンスが来ることを表すカード。前にあきらめたことや、迷っていた返事に、新しい知らせがあるかもしれません。\n\n「もう一回やってみよう」と思えたら、その気持ちを大事にして。何度でも立ち上がれるのが、あなたの強さです。\n\n過去の経験は、全部あなたの力になっています。うまくいかなかったことも、ちゃんと意味があった。今日からまた、新しく始めていいんだよ。\n\nもう一度やってみたいことがあるなら、今がそのとき。前とは違うあなたになっているから、きっと前とは違う結果が待っています。\n\n「もう遅いかな」と思っていたことも、今のあなたならできるかもしれません。経験を重ねた今だからこそ、見えることがあります。もう一度、自分を信じてみてね。", "act": "昔好きだったことを、ひとつ思い出してみる", "kw": ["再挑戦", "目覚め", "うれしい知らせ"]}, "rev": {"msg": "逆位置の審判は、「過去のことを気にしすぎていない？」というサイン。「あのとき、こうしていれば」と思い返してしまうこと、ありますよね。\n\nでも、そのときのあなたは、ちゃんとベストを尽くしていました。自分を責めなくて大丈夫です。\n\n昔の自分じゃなく、今の気持ちで考えてみて。後悔から学べるあなたは、これからもっと素敵に進んでいけるよ。\n\n過去の自分を責めるより、「あのときもがんばってたね」と声をかけてあげて。その経験があるから、今のあなたがいるんです。\n\n過去は変えられないけれど、過去の自分にやさしくすることはできます。あのときのあなたも、精いっぱいだった。そう思えたら、心がふっと軽くなるはずだよ。", "act": "「あのときの私、よくがんばった」と心の中で言う", "kw": ["後悔を手放す", "今を見る", "自分を許す"]}}, "21": {"up": {"msg": "世界は、ひとつの完成と区切りのカード。ここまでの頑張りが、ちゃんと実を結ぶときです。\n\n「まだ足りない」と思っていたら、その言葉はいったん置いて。あなたはもう、十分ここまで来ています。\n\nいろんな経験を自分のものにしてきたあなた。そのすべてが、あなたの魅力になっています。今日は頑張った自分に、小さなご褒美をあげてね。\n\nひとつの区切りは、次の始まりでもあります。ここまで来た自分を、ちゃんとねぎらってあげてね。あなたの頑張りは、ちゃんと形になっています。\n\nここまで来られたのは、あなたが一日一日を積み重ねてきたから。大きな拍手を、自分に送ってあげてね。そして、次の新しいステージも楽しみにしていて大丈夫だよ。", "act": "がんばった自分に、小さなご褒美を用意する", "kw": ["完成", "達成", "ご褒美"]}, "rev": {"msg": "逆位置の世界は、「あと少しで仕上がりそう」というサイン。ゴールは見えているけれど、最後の一歩でちょっと疲れているのかもしれません。\n\n完璧に終わらせなくても大丈夫。8割できたら「完成」にしていいんです。やり残しは、来週の自分にまかせても大丈夫。\n\nまだ伸びしろがたっぷりあるあなた。焦らず、最後まで丁寧に。ひと休みしてから進めば、きっといい形で仕上がるよ。\n\nあと少しのところで、ひと休みするのも大切。疲れたまま走るより、休んでから進んだほうが、ずっといい仕上がりになります。ゴールはもうすぐそこだよ。\n\nゴールが近いときほど、疲れが出やすいもの。完璧を目指さなくて大丈夫です。ここまでやってきたあなたなら、ゆっくり休んでからでも、ちゃんと仕上げられるよ。", "act": "今日は早めに作業を切り上げて、ゆっくり休む", "kw": ["あと少し", "焦らない", "8割で完成"]}}};
+const SYM = ["🎈","🪄","🌙","🌷","👑","📜","💞","🏇","🦁","🏮","🎡","⚖️","🙃","🦋","🍵","⛓️","⚡","⭐","🌕","☀️","📯","🌍"];
+const ROMAN = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const WEEK = {1:"月曜：今週のあなたへのメッセージ",2:"火曜：今、手放していいこと",3:"水曜：あなたの隠れた魅力",4:"木曜：今のあなたに必要な休息",5:"金曜：週末のあなたへのアドバイス"};
+const DAYNAME = ["日","月","火","水","木","金","土"];
+const day = new Date().getDay();
+const dailyKey = WEEK[day] || WEEK[5];
+const dailyTheme = dailyKey.split("：")[1];
+const SECTIONS = [
+  {key:"②Yes/No", icon:"⚖️", title:"Yes / No", tag:"迷ってることに", yn:true},
+  {key:"③お悩み", icon:"💭", title:"お悩み", tag:"今の状態とひとこと"},
+  {key:"相手の気持ち", icon:"💞", title:"相手の気持ち", tag:"カードから見える傾向"},
+  {key:"今必要な香りとカラー", icon:"🌸", title:"香りとカラー", tag:"今のあなたに必要なもの"}
 ];
+const $ = id => document.getElementById(id);
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
+const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
 
-let omikujiDrawn = false;
-function drawOmikuji() {
-  if (omikujiDrawn) return;
-  omikujiDrawn = true;
-  const d = omikujiData[Math.floor(Math.random() * omikujiData.length)];
-  document.getElementById('kujiRank').textContent = d.rank;
-  document.getElementById('kujiWord').textContent = d.word;
-  document.getElementById('kujiMsg').textContent = d.msg;
-  document.getElementById('kujiTag').textContent = d.tag;
-  document.getElementById('omikujiBox').style.display = 'none';
-  const r = document.getElementById('omikujiResult');
-  r.classList.add('show');
-  r.scrollIntoView({ behavior:'smooth', block:'nearest' });
-}
-function resetOmikuji() {
-  omikujiDrawn = false;
-  document.getElementById('omikujiBox').style.display = 'block';
-  document.getElementById('omikujiResult').classList.remove('show');
-}
-
-// ===== 夜ママ =====
-let selectedTime = null;
-function selectTime(el) {
-  document.querySelectorAll('.time-opt').forEach(e => e.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedTime = el.dataset.val;
-}
-
-const yoruData = {
-  easy: {
-    stars: '⭐ ⭐ ⭐ ⭐ ⭐',
-    msg: 'すんなり寝てくれた！最高の夜だよ✨ 今夜の夜ママタイムは運気MAX。好きなことを思う存分楽しんで。ドラマでも、スイーツでも、ぼーっとするのも全部OK。今夜はあなたの時間だよ🌙',
-    lucky: '🍫 チョコレートで完璧な夜に'
-  },
-  normal: {
-    stars: '⭐ ⭐ ⭐ ⭐',
-    msg: 'まあまあ寝てくれたね、お疲れさま！今夜は「ほどほどに楽しむ」が吉。SNSを見すぎず、好きな音楽をかけながらゆっくり過ごして。心がじんわり回復する夜になるよ🌸',
-    lucky: '🎵 好きな音楽でリラックス'
-  },
-  hard: {
-    stars: '⭐ ⭐ ⭐',
-    msg: '寝かしつけ、本当にお疲れさまでした😢 今夜は無理しないで。疲れてるときは何かをやろうとしなくていい。横になって、スマホを見るだけでも、それが立派な休憩。今夜のあなたはもう十分すぎるくらい頑張ったよ。',
-    lucky: '🛁 お風呂でじんわり温まって'
-  },
-  notyet: {
-    stars: '🌙 🌙 🌙',
-    msg: 'まだ寝かしつけ中かな、もうすぐだよ！寝た後のひとり時間、絶対来るからね。今夜は「寝た瞬間」を存分に楽しんで。アイスを食べながらドラマを見る…最高じゃない？頑張れ、もう少し🌙',
-    lucky: '🌟 寝た瞬間が今夜最大のご褒美'
+function buildDeck(){
+  $("result").classList.remove("show");
+  const deck=$("deck"); deck.innerHTML="";
+  const pool=[...Array(22).keys()];
+  for(let i=0;i<5;i++){
+    const n=pool.splice(rnd(pool.length),1)[0]; const rev=rnd(2)===1;
+    const c=DATA[dailyKey].cards.find(x=>x.n===n);
+    const b=el("button","mini"+(rev?" rev":""));
+    b.setAttribute("aria-label",`${c.jp}（${rev?"逆位置":"正位置"}）を選ぶ`);
+    const top=el("span","mi"); top.append(el("span","mn",ROMAN[n]), el("span","ms",SYM[n]));
+    const bot=el("span","mi"); bot.append(el("span","mj",c.jp));
+    const mb=el("span","mb"); mb.append(top,bot); b.append(mb);
+    b.addEventListener("click",()=>{deck.querySelectorAll(".mini").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); show(n,rev);});
+    deck.appendChild(b);
   }
-};
-
-function calcYoru() {
-  const key = selectedTime || 'normal';
-  const d = yoruData[key];
-  document.getElementById('yoruStars').textContent = d.stars;
-  document.getElementById('yoruMsg').textContent = d.msg;
-  document.getElementById('yoruLucky').textContent = d.lucky;
-  const r = document.getElementById('yoruResult');
-  r.classList.add('show');
-  r.scrollIntoView({ behavior:'smooth', block:'nearest' });
 }
-function resetYoru() {
-  selectedTime = null;
-  document.querySelectorAll('.time-opt').forEach(e => e.classList.remove('selected'));
-  document.getElementById('yoruResult').classList.remove('show');
+function show(n, rev){
+  const base = DATA[dailyKey].cards.find(c=>c.n===n);
+  $("f-num").textContent = ROMAN[n];
+  $("f-sym").textContent = SYM[n];
+  $("f-jp").textContent = base.jp;
+  $("f-en").textContent = base.en;
+  const face=$("face"); face.classList.toggle("rev",rev);
+  face.style.animation="none"; void face.offsetWidth; face.style.animation="";
+  const pos=$("pos"); pos.textContent = rev?"逆位置":"正位置"; pos.className="pos "+(rev?"rv":"up");
+  const reads=$("reads"); reads.innerHTML="";
+  const dt=DETAIL[String(n)][rev?"rev":"up"];
+  const kws=$("kws"); kws.innerHTML=""; dt.kw.forEach(k=>kws.append(el("span",null,"# "+k)));
+  const mb=el("div","read main-msg");
+  const mh=el("h3"); mh.append(el("span",null,"💌"), el("span",null,"カードからのメッセージ")); mb.append(mh);
+  mb.append(el("p",null,dt.msg));
+  const ac=el("p","act"); ac.append(el("b",null,"🌱 今日のちいさな一歩："), document.createTextNode(dt.act)); mb.append(ac);
+  reads.append(mb);
+  const wb=el("div","read");
+  const wh=el("h3"); wh.append(el("span",null,"🃏"), el("span",null,"曜日のテーマ別メッセージ")); wb.append(wh);
+  const ul=el("ul","wk");
+  [1,2,3,4,5].forEach(d=>{
+    const k=WEEK[d]; const c=DATA[k].cards.find(x=>x.n===n);
+    const li=el("li", k===dailyKey?"on":null); li.append(el("b",null,`${DAYNAME[d]}曜｜${k.split("：")[1]}`), document.createTextNode(rev?c.rev:c.up));
+    ul.append(li);
+  });
+  wb.append(ul); reads.append(wb);
+  for(const s of SECTIONS){
+    const set=DATA[s.key]; const c=set.cards.find(x=>x.n===n);
+    let text = rev?c.rev:c.up;
+    const box=el("div","read");
+    const h=el("h3"); h.append(el("span",null,s.icon), el("span",null,s.title), el("span","tag",s.tag)); box.append(h);
+    if(s.yn){ const y=!rev; box.append(el("p","yn "+(y?"yes":"no"), y?"Yes":"No")); text=text.replace(/^(Yes|No)。/,""); }
+    box.append(el("p",null,text));
+    if(set.close){ box.append(el("p","close", set.close.replace(/^「|」$/g,"").replace("〇〇さんは","あなたは"))); }
+    reads.append(box);
+  }
+  $("result").classList.add("show");
+  $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
+$("again").addEventListener("click",()=>{buildDeck(); window.scrollTo({top:0,behavior:"smooth"});});
+buildDeck();
 </script>
 </body>
 </html>

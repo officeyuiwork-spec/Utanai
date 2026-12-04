@@ -37,7 +37,7 @@ h1 small{display:block;font-size:14px;color:var(--lav-d);font-weight:500;letter-
 textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--lav-l);border-radius:14px;padding:10px 12px;resize:vertical;min-height:64px;background:#FDFCFF;color:var(--ink)}
 textarea:focus{outline:2px solid var(--lav);border-color:transparent}
 .hint{font-size:12px;color:var(--sub);margin:4px 2px 14px}
-.deck{display:flex;justify-content:center;gap:5px;flex-wrap:nowrap;margin:12px 0 6px;flex-wrap:wrap}
+.deck{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 6px;flex-wrap:wrap}
 .back{width:58px;height:92px;border-radius:10px;border:none;cursor:pointer;background:
   radial-gradient(circle at 50% 50%,var(--gold) 0 7px,transparent 8px),
   repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 6px,transparent 6px 12px),
@@ -47,13 +47,13 @@ textarea:focus{outline:2px solid var(--lav);border-color:transparent}
 .pick-msg{text-align:center;font-size:13px;color:var(--sub);margin:4px 0 0}
 .result{display:none;margin-top:18px}
 .result.show{display:block;animation:fade .5s ease}
-.mini{width:54px;height:92px;border-radius:10px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF8,#F7F0FF);box-shadow:0 4px 10px rgba(111,91,167,.2);cursor:pointer;font:inherit;color:var(--ink);padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .2s}
+.mini{width:108px;height:184px;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF8,#F7F0FF);box-shadow:0 4px 10px rgba(111,91,167,.2);cursor:pointer;font:inherit;color:var(--ink);padding:12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .2s}
 .mini:hover,.mini:focus-visible{transform:translateY(-6px)}
 .mini:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .mini.sel{outline:3px solid var(--lav);transform:translateY(-6px)}
-.mini .mn{font-size:10px;color:var(--lav-d);font-weight:700}
-.mini .ms{font-size:22px;line-height:1}
-.mini .mj{font-size:11px;font-weight:700;line-height:1.2}
+.mini .mn{font-size:16px;color:var(--lav-d);font-weight:700}
+.mini .ms{font-size:44px;line-height:1}
+.mini .mj{font-size:16px;font-weight:700;line-height:1.2}
 .mb{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%}.mini.rev .mb{transform:rotate(180deg)}
 .mini .mi{display:flex;flex-direction:column;align-items:center;gap:2px}
 .tap{text-align:center;font-size:13px;color:var(--sub);margin:4px 0 0}
@@ -156,7 +156,7 @@ function buildDeck(){
   $("result").classList.remove("show");
   const deck=$("deck"); deck.innerHTML="";
   const pool=[...Array(22).keys()];
-  for(let i=0;i<5;i++){
+  for(let i=0;i<22;i++){
     const n=pool.splice(rnd(pool.length),1)[0]; const rev=rnd(2)===1;
     const c=DATA[dailyKey].cards.find(x=>x.n===n);
     const b=el("button","mini"+(rev?" rev":""));

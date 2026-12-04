@@ -156,8 +156,8 @@ function buildDeck(){
   $("result").classList.remove("show");
   const deck=$("deck"); deck.innerHTML="";
   const pool=[...Array(22).keys()];
-  for(let i=0;i<22;i++){
-    const n=pool.splice(rnd(pool.length),1)[0]; const rev=rnd(2)===1;
+  for(let n=0;n<22;n++){
+     const rev=rnd(2)===1;
     const c=DATA[dailyKey].cards.find(x=>x.n===n);
     const b=el("button","mini"+(rev?" rev":""));
     b.setAttribute("aria-label",`${c.jp}（${rev?"逆位置":"正位置"}）を選ぶ`);

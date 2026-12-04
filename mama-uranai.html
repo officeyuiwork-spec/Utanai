@@ -37,7 +37,7 @@ h1 small{display:block;font-size:14px;color:var(--lav-d);font-weight:500;letter-
 textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--lav-l);border-radius:14px;padding:10px 12px;resize:vertical;min-height:64px;background:#FDFCFF;color:var(--ink)}
 textarea:focus{outline:2px solid var(--lav);border-color:transparent}
 .hint{font-size:12px;color:var(--sub);margin:4px 2px 14px}
-.deck{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 6px;flex-wrap:wrap}
+.deck{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 6px;flex-wrap:wrap}
 .back{width:58px;height:92px;border-radius:10px;border:none;cursor:pointer;background:
   radial-gradient(circle at 50% 50%,var(--gold) 0 7px,transparent 8px),
   repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 6px,transparent 6px 12px),
@@ -47,19 +47,21 @@ textarea:focus{outline:2px solid var(--lav);border-color:transparent}
 .pick-msg{text-align:center;font-size:13px;color:var(--sub);margin:4px 0 0}
 .result{display:none;margin-top:18px}
 .result.show{display:block;animation:fade .5s ease}
-.mini{width:108px;height:184px;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF8,#F7F0FF);box-shadow:0 4px 10px rgba(111,91,167,.2);cursor:pointer;font:inherit;color:var(--ink);padding:12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .2s}
+.mini{width:54px;height:92px;border-radius:10px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF8,#F7F0FF);box-shadow:0 4px 10px rgba(111,91,167,.2);cursor:pointer;font:inherit;color:var(--ink);padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .2s}
 .mini:hover,.mini:focus-visible{transform:translateY(-6px)}
 .mini:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .mini.sel{outline:3px solid var(--lav);transform:translateY(-6px)}
-.mini .mn{font-size:16px;color:var(--lav-d);font-weight:700}
-.mini .ms{font-size:44px;line-height:1}
-.mini .mj{font-size:16px;font-weight:700;line-height:1.2}
+.mini .mn{font-size:10px;color:var(--lav-d);font-weight:700}
+.mini .ms{font-size:22px;line-height:1}
+.mini .mj{font-size:11px;font-weight:700;line-height:1.2}
 .mb{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%}.mini.rev .mb{transform:rotate(180deg)}
 .mini .mi{display:flex;flex-direction:column;align-items:center;gap:2px}
 .tap{text-align:center;font-size:13px;color:var(--sub);margin:4px 0 0}
 .main-msg p{white-space:pre-line;font-size:15.5px;line-height:1.95}
 .kws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}.kws span{font-size:13px;background:var(--pink-l);color:#A0566E;border-radius:999px;padding:2px 12px}
-.wk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wk li{font-size:14.5px;border-radius:12px;padding:8px 12px;background:var(--bg)}.wk li b{display:block;font-size:12px;color:var(--lav-d)}.wk li.on{background:var(--lav-l)}.wk li.on b::after{content:" ← 今日のテーマ";color:#B0607A}
+.wk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wk li{font-size:14.5px;border-radius:12px;padding:8px 12px;background:var(--bg)}.wk li b{display:block;font-size:12px;color:var(--lav-d)}.wk .wrev{display:block;font-size:13px;color:var(--sub);margin-top:2px}.wk li.on{background:var(--lav-l)}.wk li.on b::after{content:" ← 今日のテーマ";color:#B0607A}
+.two{display:grid;gap:6px}.two p{margin:0;font-size:14.5px;border-radius:12px;padding:8px 12px;background:var(--bg);opacity:.75}.two p.on{opacity:1;background:var(--pink-l)}.two p b{display:block;font-size:12px;color:var(--lav-d)}.two p.on b::after{content:" ← 今回のカード";color:#B0607A}
+.other{margin-top:12px;border-top:1px dashed var(--lav-l);padding-top:10px;font-size:14px}.other b{color:#B0607A;display:block;font-size:13px}
 .act{margin-top:12px;background:var(--lav-l);border-radius:14px;padding:10px 14px;font-size:14px}
 .act b{color:var(--lav-d)}
 .read{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;margin-top:14px}
@@ -184,26 +186,33 @@ function show(n, rev){
   const mh=el("h3"); mh.append(el("span",null,"💌"), el("span",null,"カードからのメッセージ")); mb.append(mh);
   mb.append(el("p",null,dt.msg));
   const ac=el("p","act"); ac.append(el("b",null,"🌱 今日のちいさな一歩："), document.createTextNode(dt.act)); mb.append(ac);
+  const ot=DETAIL[String(n)][rev?"up":"rev"];
+  const ob=el("div","other"); ob.append(el("b",null,`🔄 ${rev?"正位置":"逆位置"}だと… ${ot.kw.map(k=>"#"+k).join(" ")}`), el("span",null,ot.msg.split("\n\n")[0]));
+  mb.append(ob);
   reads.append(mb);
-  const wb=el("div","read");
-  const wh=el("h3"); wh.append(el("span",null,"🃏"), el("span",null,"曜日のテーマ別メッセージ")); wb.append(wh);
-  const ul=el("ul","wk");
-  [1,2,3,4,5].forEach(d=>{
-    const k=WEEK[d]; const c=DATA[k].cards.find(x=>x.n===n);
-    const li=el("li", k===dailyKey?"on":null); li.append(el("b",null,`${DAYNAME[d]}曜｜${k.split("：")[1]}`), document.createTextNode(rev?c.rev:c.up));
-    ul.append(li);
-  });
-  wb.append(ul); reads.append(wb);
   for(const s of SECTIONS){
     const set=DATA[s.key]; const c=set.cards.find(x=>x.n===n);
     let text = rev?c.rev:c.up;
     const box=el("div","read");
     const h=el("h3"); h.append(el("span",null,s.icon), el("span",null,s.title), el("span","tag",s.tag)); box.append(h);
-    if(s.yn){ const y=!rev; box.append(el("p","yn "+(y?"yes":"no"), y?"Yes":"No")); text=text.replace(/^(Yes|No)。/,""); }
-    box.append(el("p",null,text));
+    if(s.yn){ const y=!rev; box.append(el("p","yn "+(y?"yes":"no"), y?"Yes":"No")); }
+    const two=el("div","two");
+    [["正位置",c.up,!rev],["逆位置",c.rev,rev]].forEach(([lab,tx,on])=>{
+      const p=el("p",on?"on":null); p.append(el("b",null,lab+(s.yn?(lab==="正位置"?"（Yes）":"（No）"):"")), document.createTextNode(s.yn?tx.replace(/^(Yes|No)。/,""):tx)); two.append(p);
+    });
+    box.append(two);
     if(set.close){ box.append(el("p","close", set.close.replace(/^「|」$/g,"").replace("〇〇さんは","あなたは"))); }
     reads.append(box);
   }
+  const wb=el("div","read");
+  const wh=el("h3"); wh.append(el("span",null,"🃏"), el("span",null,"曜日のテーマ別メッセージ")); wb.append(wh);
+  const ul=el("ul","wk");
+  [1,2,3,4,5].forEach(d=>{
+    const k=WEEK[d]; const c=DATA[k].cards.find(x=>x.n===n);
+    const li=el("li", k===dailyKey?"on":null); li.append(el("b",null,`${DAYNAME[d]}曜｜${k.split("：")[1]}`), document.createTextNode(rev?c.rev:c.up), el("span","wrev",`（${rev?"正位置":"逆位置"}だと：${rev?c.up:c.rev}）`));
+    ul.append(li);
+  });
+  wb.append(ul); reads.append(wb);
   $("result").classList.add("show");
   $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }

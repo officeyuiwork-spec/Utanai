@@ -123,6 +123,13 @@ textarea:focus{outline:2px solid var(--lav);border-color:transparent}
 .about p{margin:0 0 8px}
 footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.usa{margin-top:36px}
+.usa-q{text-align:center;font-weight:700;color:var(--lav-d);margin:16px 0 0}
+.usa-card{border-radius:16px;padding:12px 14px;margin-top:10px;font-size:15px}
+.usa-card b{display:block;font-size:13px}
+.usa-card.up{background:var(--lav-l)} .usa-card.up b{color:var(--lav-d)}
+.usa-card.rv{background:var(--pink-l)} .usa-card.rv b{color:#B0607A}
+.usa .close{font-size:13px}
 </style>
 </head>
 <body>
@@ -140,6 +147,14 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
     <div id="reads"></div>
     <div class="actions"><button class="btn main" id="again">ほかのカードを見る</button></div>
   </section>
+  <section class="panel usa" id="usa" aria-label="あの人はどう思ってる？">
+    <h2>🐰 あの人はどう思ってる？</h2>
+    <p class="intro">だれのことを見る？</p>
+    <div class="seg" id="usa-seg" role="radiogroup"></div>
+    <div class="deck" id="deck2"></div>
+    <p class="tap">気になる1枚をタップしてね</p>
+    <div id="usa-res" aria-live="polite"></div>
+  </section>
 </div>
 
 <script>
@@ -156,10 +171,12 @@ const SECTIONS = [
   {key:"②Yes/No", label:"⚖️ Yes / No", yn:true},
   {key:"③お悩み", label:"💭 お悩み"},
   {key:"相手の気持ち", label:"💞 相手の気持ち"},
-  {key:"今必要な香りとカラー", label:"🌸 香りとカラー"},
-  {key:"① あの人はどう思ってる？", label:"🐰① あの人はどう思ってる？"},
-  {key:"② 家族にどう思われてる？", label:"🐰② 家族にどう思われてる？"},
-  {key:"③ 職場のみんなにどう思われてる？", label:"🐰③ 職場のみんなにどう思われてる？"}
+  {key:"今必要な香りとカラー", label:"🌸 香りとカラー"}
+];
+const USA = [
+  {key:"① あの人はどう思ってる？", btn:"あの人", label:"あの人はどう思ってる？"},
+  {key:"② 家族にどう思われてる？", btn:"家族", label:"家族にどう思われてる？"},
+  {key:"③ 職場のみんなにどう思われてる？", btn:"職場のみんな", label:"職場のみんなにどう思われてる？"}
 ];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
@@ -208,6 +225,33 @@ function show(n){
 }
 $("again").addEventListener("click",()=>{ $("result").classList.remove("show"); document.querySelectorAll(".mini").forEach(x=>x.classList.remove("sel")); window.scrollTo({top:0,behavior:"smooth"}); });
 buildDeck();
+let usaSel=0;
+function usaShow(n){
+  const s=USA[usaSel], c=DATA[s.key].cards.find(x=>x.n===n), r=$("usa-res"); r.innerHTML="";
+  r.append(el("p","usa-q",`${ROMAN[n]} ${SYM[n]} ${c.jp}｜${s.label}`));
+  const u=el("div","usa-card up"); u.append(el("b",null,"☀️ 正位置のとき"), document.createTextNode(c.up));
+  const v=el("div","usa-card rv"); v.append(el("b",null,"🌙 逆位置のとき"), document.createTextNode(c.rev));
+  r.append(u,v,el("p","close","これはカードから見える傾向だよ。あなたは、どうしたい？"));
+  r.classList.remove("show"); void r.offsetWidth; r.style.animation="fade .5s ease";
+}
+function buildUsa(){
+  const seg=$("usa-seg");
+  USA.forEach((s,i)=>{ const b=el("button",null,s.btn); b.setAttribute("role","radio"); b.setAttribute("aria-checked",i===0?"true":"false");
+    b.addEventListener("click",()=>{ usaSel=i; seg.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-checked",j===i?"true":"false"));
+      $("usa").querySelector("h2").textContent="🐰 "+s.label; const sel=$("deck2").querySelector(".sel"); if(sel) usaShow(+sel.dataset.n); });
+    seg.append(b); });
+  const deck=$("deck2");
+  for(let n=0;n<22;n++){
+    const c=DATA[USA[0].key].cards.find(x=>x.n===n);
+    const b=el("button","mini"); b.dataset.n=n; b.setAttribute("aria-label",`${c.jp}を見る（あの人）`);
+    const top=el("span","mi"); top.append(el("span","mn",ROMAN[n]), el("span","ms",SYM[n]));
+    const bot=el("span","mi"); bot.append(el("span","mj",c.jp));
+    const mb=el("span","mb"); mb.append(top,bot); b.append(mb);
+    b.addEventListener("click",()=>{deck.querySelectorAll(".mini").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); usaShow(n);});
+    deck.append(b);
+  }
+}
+buildUsa();
 </script>
 </body>
 </html>

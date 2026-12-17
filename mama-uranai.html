@@ -130,6 +130,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
 .usa-card.up{background:var(--lav-l)} .usa-card.up b{color:var(--lav-d)}
 .usa-card.rv{background:var(--pink-l)} .usa-card.rv b{color:#B0607A}
 .usa .close{font-size:13px}
+.usa-card .step{display:block;margin-top:8px;font-size:13.5px;background:#fff;border-radius:10px;padding:4px 10px}
 .usa-card .menu{display:block;margin-top:6px;font-weight:700;font-size:16px;color:var(--ink);background:#fff;border-radius:10px;padding:4px 10px;width:fit-content}
 </style>
 </head>
@@ -238,8 +239,8 @@ let usaSel=0;
 function usaShow(n){
   const s=USA[usaSel], c=DATA[s.key].cards.find(x=>x.n===n), r=$("usa-res"); r.innerHTML="";
   r.append(el("p","usa-q",`${ROMAN[n]} ${SYM[n]} ${c.jp}｜${s.label}`));
-  const u=el("div","usa-card up"); u.append(el("b",null,"☀️ 正位置のとき"), document.createTextNode(c.up));
-  const v=el("div","usa-card rv"); v.append(el("b",null,"🌙 逆位置のとき"), document.createTextNode(c.rev));
+  const u=el("div","usa-card up"); u.append(el("b",null,"☀️ 正位置のとき"), document.createTextNode(c.up), el("span","step","🌱 今日の小さな一歩："+DETAIL[String(n)].up.act));
+  const v=el("div","usa-card rv"); v.append(el("b",null,"🌙 逆位置のとき"), document.createTextNode(c.rev), el("span","step","🌱 今日の小さな一歩："+DETAIL[String(n)].rev.act));
   r.append(u,v,el("p","close","これはカードから見える傾向だよ。あなたは、どうしたい？"));
   r.classList.remove("show"); void r.offsetWidth; r.style.animation="fade .5s ease";
 }

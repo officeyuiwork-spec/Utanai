@@ -130,6 +130,9 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
 .usa-card.up{background:var(--lav-l)} .usa-card.up b{color:var(--lav-d)}
 .usa-card.rv{background:var(--pink-l)} .usa-card.rv b{color:#B0607A}
 .usa .close{font-size:13px}
+.suit-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.suit-tabs button{font:inherit;font-size:13px;border:none;border-radius:999px;padding:5px 12px;background:var(--lav-l);color:var(--lav-d);cursor:pointer}.suit-tabs button.on{background:var(--lav);color:#fff}
+.rank-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.rank-grid.major{grid-template-columns:repeat(3,1fr)}.rank-grid button{font:inherit;font-size:13px;padding:8px 2px;border:1.5px solid var(--lav-l);border-radius:10px;background:#FDFCFF;color:var(--ink);cursor:pointer;line-height:1.3}.rank-grid button.on{border-color:var(--lav);background:var(--lav-l);font-weight:700}
+.pick-chosen{margin:8px 0 0;font-size:14px;font-weight:700;color:#B0607A}
 .pick-row{margin:10px 0 4px}.pick-label{margin:0 0 4px;font-weight:700;color:var(--lav-d);font-size:14px}.pick-sel{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--lav-l);border-radius:12px;background:#FDFCFF;color:var(--ink)}.pick-row .seg{justify-content:flex-start;margin:8px 0 0}
 .usa-card .step{display:block;margin-top:8px;font-size:13.5px;background:#fff;border-radius:10px;padding:4px 10px}
 .usa-card .menu{display:block;margin:6px 0;font-weight:700;font-size:16px;color:var(--ink);background:#fff;border-radius:10px;padding:4px 10px;width:fit-content}
@@ -168,7 +171,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
   </section>
   <section class="panel usa" id="three" aria-label="3枚引き 相手の気持ち">
     <h2>💞 3枚引き 相手の気持ち</h2>
-    <p class="intro">引いた3枚を選ぶと、意味が出るよ（気持ち・障害・アドバイス）</p>
+    <p class="intro">引いたカードの種類→番号をタップしてね</p>
     <div id="three-pick"></div>
     <div id="three-res" aria-live="polite"></div>
   </section>
@@ -318,18 +321,26 @@ function showThree(){
   if(p3.k>=0){ const c=THREE[p3.k]; const nx=el("p","act"); nx.append(el("b",null,"🌱 これからどうしたらいい？："), document.createTextNode((p3.rev?c.rev:c.up)[3])); r.append(nx); }
   if(pick.some(p=>p.k>=0)) r.append(el("p","close","これはカードから見える傾向だよ。あなたは、どうしたい？"));
 }
+const RANKS=["A","2","3","4","5","6","7","8","9","10","ペイジ","ナイト","クイーン","キング"];
+function shortName(k){ if(k<22) return THREE[k].jp; return RANKS[(k-22)%14]; }
 function buildThree(){
   const box=$("three-pick");
   POS.forEach((label,i)=>{
     const row=el("div","pick-row"); row.append(el("p","pick-label",label));
-    const sel=el("select","pick-sel"); sel.setAttribute("aria-label",label+"のカード");
-    const o0=el("option",null,"カードを選んでね"); o0.value="-1"; sel.append(o0);
-    GROUPS.forEach(([g,a,b])=>{ const og=document.createElement("optgroup"); og.label=g; for(let k=a;k<b;k++){ const o=el("option",null,THREE[k].jp); o.value=k; og.append(o);} sel.append(og); });
-    sel.addEventListener("change",()=>{ pick[i].k=+sel.value; showThree(); });
+    const chosen=el("p","pick-chosen","まだ選んでないよ");
+    const suits=el("div","suit-tabs");
+    const grid=el("div","rank-grid");
+    const drawGrid=(gi)=>{ grid.innerHTML=""; const [g,a,b]=GROUPS[gi]; grid.className="rank-grid"+(gi===0?" major":"");
+      for(let k=a;k<b;k++){ const bt=el("button",null,(gi===0?ROMAN[k]+" ":"")+shortName(k)); if(pick[i].k===k) bt.classList.add("on");
+        bt.addEventListener("click",()=>{ pick[i].k=k; grid.querySelectorAll("button").forEach(x=>x.classList.remove("on")); bt.classList.add("on"); chosen.textContent="✔ "+THREE[k].jp; showThree(); });
+        grid.append(bt);} };
+    GROUPS.forEach(([g],gi)=>{ const t=el("button",null,g); if(gi===0) t.classList.add("on");
+      t.addEventListener("click",()=>{ suits.querySelectorAll("button").forEach(x=>x.classList.remove("on")); t.classList.add("on"); drawGrid(gi); }); suits.append(t); });
+    drawGrid(0);
     const seg=el("div","seg"); seg.setAttribute("role","radiogroup");
     [["正位置",false],["逆位置",true]].forEach(([t,v])=>{ const b=el("button",null,t); b.setAttribute("role","radio"); b.setAttribute("aria-checked",v?"false":"true");
       b.addEventListener("click",()=>{ pick[i].rev=v; seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false")); showThree(); }); seg.append(b); });
-    row.append(sel,seg); box.append(row);
+    row.append(suits,grid,chosen,seg); box.append(row);
   });
   const reset=el("button","btn ghost","リセット"); reset.addEventListener("click",()=>{ box.innerHTML=""; pick.forEach(p=>{p.k=-1;p.rev=false;}); $("three-res").innerHTML=""; buildThree(); });
   const a=el("div","actions"); a.append(reset); box.append(a);
